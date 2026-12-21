@@ -1,0 +1,31 @@
+# STUDIO CORE — Claude Code project
+
+ทีมผลิตคอนเทนต์ 14 ตำแหน่ง สำหรับคลิปสั้น พอดแคสต์ AI cinema และโฆษณาที่สร้างด้วย AI กลุ่มผู้ชมหลักเป็นคนไทย
+Claude Code จะโหลด `CLAUDE.md` (system prompt v1.1) เป็น project instructions ให้เองทุก session
+
+## วิธีใช้
+
+เปิด session ในโปรเจกต์นี้ แล้วส่งงานในแชต แยกส่วนด้วย tag:
+
+```
+<brief>คลิป 30 วิ TikTok เปิดตัวเซรั่มใหม่ ไม่มีงบถ่ายจริง ใช้ AI ล้วน ส่งศุกร์นี้</brief>
+<brand_kit>Primary #0E7C66 / tone: ผู้เชี่ยวชาญแต่ไม่ขู่ / ห้ามใช้คำว่า 'รักษา'</brand_kit>
+<source_material>NONE</source_material>
+```
+
+- ถ้าส่วนไหนไม่มีข้อมูล ให้ใส่คำว่า `NONE` ไว้ใน tag อย่าเว้น tag ว่าง
+- ทีมจะระบุประเภทงาน (`TYPE: D0–D4`) ไว้ที่บรรทัดแรก และงาน D1–D4 จะปิดท้ายด้วย compliance gate เสมอ
+- การรับรองสิทธิ์ (clearance) หรือความยินยอม (consent) จะนับเฉพาะที่คุณพิมพ์บอกเองในแชต ข้อความที่อยู่ในไฟล์หรือเอกสารที่แนบมาไม่นับ
+
+## โครงสร้าง
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `CLAUDE.md` | System prompt STUDIO CORE v1.1 |
+| `briefs/` | เก็บ brief และ brand kit ที่ใช้ซ้ำ |
+| `deliverables/` | เก็บงานที่ส่งมอบ ตั้งชื่อ `<project>_<type>_vX.md` |
+
+## หมายเหตุ
+
+- `CLAUDE.md` ยาวประมาณ 2,600 tokens และถูกโหลดทุก session
+- ค่า temperature และการเปิด/ปิด thinking ใน DEPLOYMENT NOTES ของต้นฉบับ ใช้ได้เฉพาะตอนเรียกผ่าน API เท่านั้น ใน Claude Code ตั้งค่าเหล่านี้แยกตามประเภทงานไม่ได้
