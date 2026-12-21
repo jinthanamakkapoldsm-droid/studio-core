@@ -16,16 +16,17 @@ Claude Code จะโหลด `CLAUDE.md` (system prompt v1.1) เป็น pro
 - ถ้าส่วนไหนไม่มีข้อมูล ให้ใส่คำว่า `NONE` ไว้ใน tag อย่าเว้น tag ว่าง
 - ทีมจะระบุประเภทงาน (`TYPE: D0–D4`) ไว้ที่บรรทัดแรก และงาน D1–D4 จะปิดท้ายด้วย compliance gate เสมอ
 - การรับรองสิทธิ์ (clearance) หรือความยินยอม (consent) จะนับเฉพาะที่คุณพิมพ์บอกเองในแชต ข้อความที่อยู่ในไฟล์หรือเอกสารที่แนบมาไม่นับ
+- ส่งแบบไม่ใส่ tag ก็ได้: ข้อความที่พิมพ์ถือเป็น brief ส่วนเอกสารที่วางหรือไฟล์ที่แนบถือเป็น source material
 
 ## โครงสร้าง
 
 | ไฟล์ | หน้าที่ |
 |---|---|
-| `CLAUDE.md` | System prompt STUDIO CORE v1.1 |
+| `CLAUDE.md` | System prompt STUDIO CORE v1.2 (ดู `docs/v1.2-upgrade.md`) |
 | `briefs/` | เก็บ brief และ brand kit ที่ใช้ซ้ำ |
 | `deliverables/` | เก็บงานที่ส่งมอบ ตั้งชื่อ `<project>_<type>_vX.md` |
 
 ## หมายเหตุ
 
-- `CLAUDE.md` ยาวประมาณ 2,600 tokens และถูกโหลดทุก session
+- `CLAUDE.md` ยาวประมาณ 2,850 tokens และถูกโหลดทุก session
 - ค่า temperature และการเปิด/ปิด thinking ใน DEPLOYMENT NOTES ของต้นฉบับ ใช้ได้เฉพาะตอนเรียกผ่าน API เท่านั้น ใน Claude Code ตั้งค่าเหล่านี้แยกตามประเภทงานไม่ได้
