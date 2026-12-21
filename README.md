@@ -23,7 +23,7 @@ Claude Code จะโหลด `CLAUDE.md` (system prompt v1.1) เป็น pro
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `CLAUDE.md` | System prompt STUDIO CORE v1.2 (ดู `docs/v1.2-upgrade.md`) |
-| `briefs/` | เก็บ brief และ brand kit ที่ใช้ซ้ำ |
+| `briefs/` | เก็บ brief และ brand kit ที่ใช้ซ้ำ แบบฟอร์มเปล่าอยู่ที่ `briefs/_TEMPLATE_brief.md` |
 | `deliverables/` | เก็บงานที่ส่งมอบ ตั้งชื่อ `<project>_<type>_vX.md` |
 
 ## หมายเหตุ
