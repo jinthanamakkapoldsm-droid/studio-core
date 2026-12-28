@@ -1,0 +1,32 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';}
+.big{position:absolute;left:120px;font-weight:700;line-height:1.35;white-space:nowrap;}
+#root{background:#FF4B2B;color:#14181F}
+#end-l1{top:400px;font-size:124px}
+#end-l2{top:570px;font-size:124px}
+#end-rule{position:absolute;left:120px;top:800px;width:660px;height:8px;background:#14181F}
+#end-brand{top:850px;font-size:76px}
+#end-note{position:absolute;left:120px;top:975px;font-size:38px;line-height:1.5}
+</style>
+<div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+<div class="big" id="end-l1">แก้คำเดียว</div>
+<div class="big" id="end-l2">ได้คลิปใหม่</div>
+<div id="end-rule"></div>
+<div class="big" id="end-brand" data-var-text="brand">STUDIO CORE</div>
+<div id="end-note">คลิปทดสอบ HyperFrames<br>ภาพและข้อความสร้างด้วย AI</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#end-l1",{y:70,opacity:0},{y:0,opacity:1,duration:0.22,ease:"power4.out"},0.05);
+tl.fromTo("#end-l2",{y:70,opacity:0},{y:0,opacity:1,duration:0.22,ease:"power4.out"},0.4);
+tl.fromTo("#end-rule",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:0.35,ease:"power4.out"},0.75);
+tl.fromTo("#end-brand",{opacity:0,y:30},{opacity:1,y:0,duration:0.22,ease:"power4.out"},0.9);
+tl.fromTo("#end-note",{opacity:0},{opacity:1,duration:0.2},1.05);
+window.__timelines["end"] = tl;
+</script>
+</template>

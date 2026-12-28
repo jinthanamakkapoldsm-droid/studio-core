@@ -1,0 +1,42 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';}
+.big{position:absolute;left:120px;font-weight:700;line-height:1.35;white-space:nowrap;}
+#root{background:#14181F;color:#F4F1EA}
+#hook-l1{top:520px;font-size:150px}
+#hook-l2{top:720px;font-size:150px}
+#hook-underline{position:absolute;left:0;top:178px;width:100%;height:14px;background:#FF4B2B}
+#hook-word{position:relative;display:inline-block}
+.br{position:absolute;width:90px;height:90px;border:0 solid #F4F1EA}
+#hook-tl{left:120px;top:400px;border-width:8px 0 0 8px}
+#hook-tr{left:790px;top:400px;border-width:8px 8px 0 0}
+#hook-bl{left:120px;top:1050px;border-width:0 0 8px 8px}
+#hook-br{left:790px;top:1050px;border-width:0 8px 8px 0}
+#hook-rec{position:absolute;left:120px;top:300px;font-size:44px;display:flex;align-items:center;gap:18px}
+#hook-dot{width:30px;height:30px;border-radius:50%;background:#FF4B2B}
+#hook-wipe{position:absolute;inset:0;background:#F4F1EA}
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+<div id="hook-rec"><i id="hook-dot"></i>REC</div>
+<i class="br" id="hook-tl"></i><i class="br" id="hook-tr"></i><i class="br" id="hook-bl"></i><i class="br" id="hook-br"></i>
+<div class="big" id="hook-l1">คลิปนี้</div>
+<div class="big" id="hook-l2">ไม่ได้<span id="hook-word">ถ่าย<i id="hook-underline"></i></span></div>
+<div id="hook-wipe" data-layout-ignore></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#hook-dot",{opacity:1},{opacity:0.15,duration:0.3,repeat:1,yoyo:true,ease:"steps(1)"},0.1);
+tl.fromTo("#hook-underline",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:0.22,ease:"power4.out"},0.75);
+tl.fromTo("#hook-rec",{opacity:1},{opacity:0,duration:0.1},0.85);
+tl.fromTo("#hook-tl",{x:0,y:0},{x:-300,y:-600,duration:0.45,ease:"power3.in"},0.85);
+tl.fromTo("#hook-tr",{x:0,y:0},{x:400,y:-600,duration:0.45,ease:"power3.in"},0.85);
+tl.fromTo("#hook-bl",{x:0,y:0},{x:-300,y:950,duration:0.45,ease:"power3.in"},0.85);
+tl.fromTo("#hook-br",{x:0,y:0},{x:400,y:950,duration:0.45,ease:"power3.in"},0.85);
+tl.fromTo("#hook-wipe",{yPercent:100},{yPercent:0,duration:0.32,ease:"power4.inOut"},1.85);
+window.__timelines["hook"] = tl;
+</script>
+</template>
