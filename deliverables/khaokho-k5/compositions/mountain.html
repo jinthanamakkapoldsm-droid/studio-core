@@ -1,0 +1,62 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#0E2B27}
+.t{position:absolute;left:120px;white-space:nowrap;line-height:1.35;font-weight:700}
+#root{background:#DCEBE7}
+#mt-canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#mt-sky{position:absolute;left:0;top:0;width:1080px;height:1040px;background:linear-gradient(#DCEBE7 0%,#DCEBE7 66%,rgba(220,235,231,0) 100%)}
+#mt-fog{position:absolute;inset:0;background:#DCEBE7}
+.h{top:300px;font-size:104px}
+.s{top:445px;font-size:58px;font-weight:400}
+#mt-3h{color:#C23A12}
+#mt-hud{position:absolute;left:120px;top:570px;display:flex;align-items:baseline;gap:18px;font-weight:700;font-variant-numeric:tabular-nums}
+#mt-ele{font-size:120px;line-height:1.2;min-width:250px}
+#mt-unit{font-size:48px;font-weight:400}
+</style>
+<div id="root" data-composition-id="mountain" data-width="1080" data-height="1920">
+<canvas id="mt-canvas" width="1080" height="1920"></canvas>
+<div id="mt-sky" data-layout-ignore></div>
+<div id="mt-1"><div class="t h" id="mt-1h">K5 ยอดเขาย่า</div>
+<div class="t s" id="mt-1s">เขาค้อ เพชรบูรณ์</div>
+<div class="t" id="mt-1a" style="top:560px;font-size:76px">ไป-กลับ 9.3 กม.</div>
+<div class="t" id="mt-1b" style="top:665px;font-size:76px">ไต่สะสม 545 ม.</div></div>
+<div id="mt-2"><div class="t h" id="mt-2h">3.6 กม. แรก</div><div class="t s" id="mt-2s">ไต่ต่อเนื่อง ส่วนใหญ่เป็นถนน</div></div>
+<div id="mt-3"><div class="t h" id="mt-3h">1 กม. สุดท้าย</div><div class="t s" id="mt-3s">ชันเฉลี่ย 21%</div></div>
+<div id="mt-hud"><span id="mt-ele">740</span><span id="mt-unit">ม. เหนือทะเล</span></div>
+<div id="mt-4"><div class="t h" id="mt-4h">ยอดเขาย่า</div><div class="t" id="mt-4s" style="top:445px;font-size:92px">สูงราว 1,300 ม.</div></div>
+<div id="mt-fog" data-layout-ignore></div>
+</div>
+<script src="assets/terrain.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+const view = Terrain.create(document.querySelector("#mt-canvas")), ele = document.querySelector("#mt-ele");
+const st = { t: 0 };
+const draw = () => { const v = view.draw(st.t); ele.textContent = (Math.floor(v.e / 10) * 10).toLocaleString("en-US"); };
+tl.fromTo(st, { t: 0 }, { t: 20, duration: 20, ease: "none", onUpdate: draw }, 0);
+draw();
+tl.fromTo("#mt-fog",{opacity:1},{opacity:0,duration:0.6,ease:"power2.out"},0);
+tl.fromTo("#mt-1h",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},0.35);
+tl.fromTo("#mt-1s",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},0.55);
+tl.fromTo("#mt-1a",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},1.2);
+tl.fromTo("#mt-1b",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},1.8);
+tl.to("#mt-1",{opacity:0,duration:0.2,ease:"power1.in"},4.75);
+tl.fromTo("#mt-2h",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},5.0);
+tl.fromTo("#mt-2s",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},5.15);
+tl.fromTo("#mt-hud",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},5.3);
+tl.to("#mt-2",{opacity:0,duration:0.2,ease:"power1.in"},10.8);
+tl.fromTo("#mt-3h",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},11.05);
+tl.fromTo("#mt-3s",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},11.2);
+tl.to("#mt-ele",{color:"#C23A12",duration:0.2},11.05);
+tl.to("#mt-3",{opacity:0,duration:0.2,ease:"power1.in"},16.8);
+tl.to("#mt-hud",{opacity:0,duration:0.2,ease:"power1.in"},16.8);
+tl.to("#mt-sky",{y:-230,duration:0.6,ease:"power2.inOut"},16.9);
+tl.fromTo("#mt-4h",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},17.05);
+tl.fromTo("#mt-4s",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},17.2);
+tl.to("#mt-fog",{opacity:1,duration:0.45,ease:"power2.in"},19.5);
+window.__timelines["mountain"] = tl;
+</script>
+</template>

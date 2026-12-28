@@ -1,0 +1,32 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#0E2B27}
+.t{position:absolute;left:120px;white-space:nowrap;line-height:1.35;font-weight:700}
+#root{background:#0F4840;color:#F3FBF8}
+#end-a{top:360px;font-size:120px}
+#end-b{top:530px;font-size:92px}
+#end-r{position:absolute;left:120px;top:710px;width:660px;height:8px;background:#FF6A3D}
+#end-n{position:absolute;left:120px;top:750px;font-size:44px;line-height:1.5}
+#end-c{position:absolute;left:120px;top:1050px;font-size:28px;line-height:1.5;color:#C4DCD5}
+</style>
+<div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+<div class="t" id="end-a">เซฟไว้</div>
+<div class="t" id="end-b">ก่อนไปเขาค้อ</div>
+<div id="end-r"></div>
+<div id="end-n">ระยะและความชันคำนวณจากแผนที่<br>ยังไม่ได้ยืนยันหน้างาน<br><b>ภาพจำลองสร้างด้วย AI</b></div>
+<div id="end-c">ความสูงในภาพ 3 มิติขยาย 1.5 เท่า<br>ข้อมูล: Copernicus WorldDEM-30 © DLR, Airbus<br>© OpenStreetMap contributors, Overture</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#end-a",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},0.02);
+tl.fromTo("#end-b",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},0.15);
+tl.fromTo("#end-r",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:0.35,ease:"power4.out"},0.3);
+tl.fromTo("#end-n",{opacity:0},{opacity:1,duration:0.2},0.35);
+tl.fromTo("#end-c",{opacity:0},{opacity:1,duration:0.2},0.45);
+window.__timelines["end"] = tl;
+</script>
+</template>

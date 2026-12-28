@@ -1,0 +1,32 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#0E2B27}
+.t{position:absolute;left:120px;white-space:nowrap;line-height:1.35;font-weight:700}
+#root{background:#DCEBE7}
+#sf-h{top:300px;font-size:104px}
+.r{position:absolute;left:120px;width:660px;border-top:5px solid #0F4840;padding-top:14px;font-size:62px;font-weight:700;line-height:1.35;white-space:nowrap}
+.r small{display:block;font-size:46px;font-weight:400}
+#sf-1{top:500px}#sf-2{top:730px}#sf-3{top:960px}
+#sf-wipe{position:absolute;inset:0;background:#0F4840}
+</style>
+<div id="root" data-composition-id="safety" data-width="1080" data-height="1920">
+<div class="t" id="sf-h">ก่อนออกวิ่ง</div>
+<div class="r" id="sf-1">เปิดไฟ<small>ใส่สีสะท้อนแสง</small></div>
+<div class="r" id="sf-2">วิ่งชิดขวา<small>สวนทางรถ</small></div>
+<div class="r" id="sf-3">โทรถามเวลาเปิด<small>อุทยานแห่งชาติเขาค้อ</small></div>
+<div id="sf-wipe" data-layout-ignore></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#sf-h",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},0.05);
+tl.fromTo("#sf-1",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},0.3);
+tl.fromTo("#sf-2",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},0.75);
+tl.fromTo("#sf-3",{y:50,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power4.out"},1.2);
+tl.fromTo("#sf-wipe",{yPercent:100},{yPercent:0,duration:0.35,ease:"power4.inOut"},3.64);
+window.__timelines["safety"] = tl;
+</script>
+</template>
