@@ -73,11 +73,17 @@ def cmd_transcribe(a):
         while not v.empty(): seg.append((v.front.start / 16000, np.array(v.front.samples, 'float32'))); v.pop()
     for i in range(0, len(x), 512): v.accept_waveform(x[i:i+512]); drain()
     v.flush(); drain()
+    def pieces(s, y, top=8):                      # speech without a pause can outgrow the recogniser: cut it at the quietest moment
+        if len(y) <= top * 16000: return [(s, y)]
+        lo, hi = 4 * 16000, min(top * 16000, len(y) - 16000); h = 1600
+        k = min(range(lo, hi, h), key=lambda i: float(np.abs(y[i:i+h]).mean())) + h // 2
+        return [(s, y[:k])] + pieces(s + k / 16000, y[k:], top)
+    seg = [q for s, y in seg for q in pieces(s, y)]
     r = so.OfflineRecognizer.from_whisper(encoder=str(d/'turbo-encoder.int8.onnx'), decoder=str(d/'turbo-decoder.int8.onnx'), tokens=str(d/'turbo-tokens.txt'), language=a.lang, task='transcribe', num_threads=os.cpu_count() or 2)
     cues = []
     for s, y in seg:
-        n = len(y) / 16000; z = np.concatenate([np.zeros(1600, 'float32'), y, np.zeros(int(16000 * min(26 - n, max(3, n * 2.5))), 'float32')])   # room so Thai text is not cut short
-        q = r.create_stream(); q.accept_waveform(16000, z); r.decode_stream(q); t = q.result.text.strip()
+        n = len(y) / 16000; z = np.concatenate([np.zeros(1600, 'float32'), y, np.zeros(24000, 'float32')])
+        q = r.create_stream(); q.set_option('max_tokens_per_second', '25'); q.accept_waveform(16000, z); r.decode_stream(q); t = q.result.text.strip()
         if not t: continue
         parts = []                                  # keep the pauses heard by the recogniser, then cut what is still too long
         for w in t.split():
