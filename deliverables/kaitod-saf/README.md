@@ -8,4 +8,7 @@
 
 เปลี่ยนเป็นเสียงคนอัด: วางไฟล์ WAV ชื่อเดียวกัน (`hook-0.wav`, `num-0.wav`, ...) ในโฟลเดอร์เสียง แล้วมิกซ์ใหม่ เวลาเริ่มของแต่ละประโยคอยู่ใน `ST` ของ `make_audio.py` และจังหวะภาพอยู่ใน `WARP` ของ `build.mjs`
 
-เสียงพากย์ปัจจุบัน: เสียงสังเคราะห์ MakHamTTS Paradee (Apache 2.0) ยังต้องยืนยันที่มาของข้อมูลฝึกก่อนใช้เชิงพาณิชย์
+## สิทธิ์ของเสียงพากย์
+
+- `kaitod-saf-vo_9x16_75s.mp4` และ `assets/mix.wav` ใช้เสียง MakHamTTS Paradee: **ห้ามเผยแพร่** โมเดลระบุ Apache 2.0 แต่ฝึกจากเสียงที่สร้างด้วย OmniVoice ซึ่งมีรายงานว่าน้ำหนักโมเดลเป็น CC-BY-NC
+- เสียงที่จะใช้แทน: `python src/make_voice_google.py list` แล้ว `python src/make_voice_google.py src/voice.json <โฟลเดอร์เสียง> <ชื่อเสียง>` ต้องบันทึก API key เป็น network secret ของ `texttospeech.googleapis.com` ใน header `X-Goog-Api-Key`
