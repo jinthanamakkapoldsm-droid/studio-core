@@ -100,7 +100,7 @@ tl.to(["#ak-c1","#ak-c2","#ak-c3"],{y:180,duration:2.3,ease:"none"},0.2);tl.to([
 scene('hero', 2.7, `#root{background:${C.night};color:${C.cream}}#k{color:${C.gold}}`,
   svg('hr', `<g id="hr-r">${[...Array(16)].map((_, i) => `<path d="M540 1080L${540 + 1600 * Math.cos(i * Math.PI / 8)} ${1080 + 1600 * Math.sin(i * Math.PI / 8)}L${540 + 1600 * Math.cos(i * Math.PI / 8 + .16)} ${1080 + 1600 * Math.sin(i * Math.PI / 8 + .16)}Z" fill="#14384F"/>`).join('')}</g>` + g('translate(540 1080) scale(2.3)', drop('hr'), 'hr-d')) + cap('งั้นลองตาม', 'น้ำมันหยดนี้'),
   `up("#l",0.05);up("#k",0.3);
-tl.fromTo("#hr-d",{y:-620,scaleY:1.25,scaleX:.85},{y:0,scaleY:1.25,scaleX:.85,duration:0.32,ease:"power2.in"},0);
+tl.fromTo("#hr-d",{y:-620,scaleY:1.25,scaleX:.85,svgOrigin:"0 0"},{y:0,scaleY:1.25,scaleX:.85,duration:0.32,ease:"power2.in"},0);
 tl.to("#hr-d",{scaleY:.78,scaleX:1.16,duration:0.1,ease:"power2.out"},0.32);tl.to("#hr-d",{scaleY:1,scaleX:1,duration:0.6,ease:"elastic.out(1,0.45)"},0.42);
 tl.fromTo("#hr-r",{rotation:0,svgOrigin:"540 1080"},{rotation:20,duration:3,ease:"none"},0);
 tl.to("#drop-eyes",{scaleY:.1,svgOrigin:"2 30",duration:0.07,repeat:1,yoyo:true},1.6);
