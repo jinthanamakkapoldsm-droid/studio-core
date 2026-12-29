@@ -1,0 +1,5 @@
+#!/bin/bash
+# Runs vt.py with the tools' own Python; installs them on first use.
+D="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; T="${STUDIO_TOOLS:-$HOME/.studio-tools}"
+[ -x "$T/venv/bin/python" ] && [ -s "$T/fonts/Kanit-Bold.ttf" ] || bash "$D/setup.sh" >&2 || exit 1
+exec "$T/venv/bin/python" "$D/vt.py" "$@"
