@@ -24,6 +24,7 @@ Claude Code จะโหลด `CLAUDE.md` (system prompt v1.1) เป็น pro
 |---|---|
 | `CLAUDE.md` | System prompt STUDIO CORE v1.2 (ดู `docs/v1.2-upgrade.md`) |
 | `briefs/` | เก็บ brief และ brand kit ที่ใช้ซ้ำ |
+| `references/` | ต้นแบบจากคลิปที่ชอบ ใช้ตั้งต้นงานใหม่ (โครงและหลักการ ไม่ใช่ไฟล์ต้นฉบับ) |
 | `deliverables/` | เก็บงานที่ส่งมอบ ตั้งชื่อ `<project>_<type>_vX.md` |
 
 ## หมายเหตุ
