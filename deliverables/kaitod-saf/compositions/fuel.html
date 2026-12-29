@@ -29,6 +29,9 @@ tl.fromTo("#ap-dr",{y:120,opacity:0},{y:0,opacity:1,duration:0.4,ease:"power2.ou
 tl.fromTo("#ap-j",{y:100},{y:0,duration:1.2,ease:"power1.out"},0.5);tl.fromTo("#ap-o",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:0.7,ease:"back.out(2)"},1.9);
 out(["#ap-h","#ap-lg"],3.1);tl.to("#ap-tr",{x:-700,duration:0.6,ease:"power2.in"},3.1);
 tl.to("#ap-pl",{x:-90,duration:0.6,ease:"power2.inOut"},3.2);tl.to("#ap-pl",{x:1300,y:-620,rotation:-17,duration:1.6,ease:"power2.in"},3.9);
-window.__timelines["fuel"] = tl;
+const film = gsap.timeline({ paused: true });
+film.fromTo(tl, { time: 0 }, { time: 3, duration: 3.35, ease: "none", immediateRender: false }, 0);
+film.fromTo(tl, { time: 3 }, { time: 5.8, duration: 3.75, ease: "none", immediateRender: false }, 3.35);
+window.__timelines["fuel"] = film;
 </script>
 </template>

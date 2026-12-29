@@ -31,6 +31,10 @@ tl.fromTo("#ak-wr",{rotation:24,svgOrigin:"110 50"},{rotation:-30,duration:0.13,
 tl.to("#ak-b",{y:-40,duration:1.1,ease:"sine.inOut"},1);
 tl.to("#ak-b",{y:1100,rotation:38,duration:0.7,ease:"power2.in"},2.6);
 tl.to(["#ak-c1","#ak-c2","#ak-c3"],{y:180,duration:2.3,ease:"none"},0.2);tl.to(["#ak-c1","#ak-c2","#ak-c3"],{y:-900,duration:0.7,ease:"power2.in"},2.6);
-window.__timelines["ask"] = tl;
+const film = gsap.timeline({ paused: true });
+film.fromTo(tl, { time: 0 }, { time: 1.2, duration: 2.6, ease: "none", immediateRender: false }, 0);
+film.fromTo(tl, { time: 1.2 }, { time: 2.6, duration: 1.5, ease: "none", immediateRender: false }, 2.6);
+film.fromTo(tl, { time: 2.6 }, { time: 3.6, duration: 0.9, ease: "none", immediateRender: false }, 4.1);
+window.__timelines["ask"] = film;
 </script>
 </template>

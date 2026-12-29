@@ -30,6 +30,10 @@ tl.fromTo("#my-a",{opacity:0},{opacity:1,duration:0.05},2.25);tl.to("#my-a",{rot
 tl.fromTo("#n2-b",{y:8},{y:-8,duration:0.43,ease:"sine.inOut",repeat:9,yoyo:true},0);tl.fromTo("#my-b",{y:0},{y:-10,duration:0.4,ease:"sine.inOut",repeat:8,yoyo:true},0.7);
 tl.fromTo("#et-cam",{scale:1.12,svgOrigin:"540 1200"},{scale:1,duration:4.3,ease:"power1.out"},0);
 tl.set(["#l2","#k2"],{opacity:0},4.3);tl.fromTo(["#pz","#pzi","#k3"],{opacity:0},{opacity:1,duration:0.06},4.3);tl.fromTo("#pzi",{scale:1.5,transformOrigin:"50% 52%"},{scale:1,duration:0.3,ease:"power4.out"},4.3);
-window.__timelines["eat"] = tl;
+const film = gsap.timeline({ paused: true });
+film.fromTo(tl, { time: 0 }, { time: 2.1, duration: 2.85, ease: "none", immediateRender: false }, 0);
+film.fromTo(tl, { time: 2.1 }, { time: 4.3, duration: 2.45, ease: "none", immediateRender: false }, 2.85);
+film.fromTo(tl, { time: 4.3 }, { time: 5.9, duration: 1.7, ease: "none", immediateRender: false }, 5.3);
+window.__timelines["eat"] = film;
 </script>
 </template>

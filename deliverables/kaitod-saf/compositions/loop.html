@@ -30,6 +30,10 @@ tl.fromTo("#lp-o",{rotation:0,svgOrigin:"540 1130"},{rotation:360,duration:2.4,e
 tl.to("#lp-o",{rotation:720,duration:3,ease:"sine.inOut"},2.7);tl.to("#lp-u",{rotation:-720,duration:3,ease:"sine.inOut"},2.7);
 tl.fromTo("#lp-ring",{scale:.94,svgOrigin:"540 1130"},{scale:1.03,duration:6.2,ease:"none"},0);
 tl.fromTo("#wv",{y:2020},{y:-20,duration:0.42,ease:"power3.in"},5.76);
-window.__timelines["loop"] = tl;
+const film = gsap.timeline({ paused: true });
+film.fromTo(tl, { time: 0 }, { time: 2.7, duration: 3, ease: "none", immediateRender: false }, 0);
+film.fromTo(tl, { time: 2.7 }, { time: 5.76, duration: 2.95, ease: "none", immediateRender: false }, 3);
+film.fromTo(tl, { time: 5.76 }, { time: 6.2, duration: 0.44, ease: "none", immediateRender: false }, 5.95);
+window.__timelines["loop"] = film;
 </script>
 </template>

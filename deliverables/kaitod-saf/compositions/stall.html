@@ -32,6 +32,9 @@ tl.fromTo(".st-l",{y:14,rotation:-7},{y:-14,rotation:9,duration:0.36,ease:"sine.
 tl.to(".st-l",{y:-2300,duration:0.45,ease:"power2.in",stagger:.07},2.75);
 tl.fromTo("#st-old",{opacity:0},{opacity:1,duration:1.1,ease:"none"},2.9);
 tl.fromTo("#st-bub",{y:4,opacity:.9},{y:-8,opacity:.5,duration:0.2,ease:"sine.inOut",repeat:24,yoyo:true},0);
-window.__timelines["stall"] = tl;
+const film = gsap.timeline({ paused: true });
+film.fromTo(tl, { time: 0 }, { time: 2.75, duration: 2.95, ease: "none", immediateRender: false }, 0);
+film.fromTo(tl, { time: 2.75 }, { time: 5.6, duration: 3.15, ease: "none", immediateRender: false }, 2.95);
+window.__timelines["stall"] = film;
 </script>
 </template>

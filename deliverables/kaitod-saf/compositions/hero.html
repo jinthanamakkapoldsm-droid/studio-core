@@ -29,6 +29,9 @@ tl.to("#hr-d",{scaleY:.78,scaleX:1.16,duration:0.1,ease:"power2.out"},0.32);tl.t
 tl.fromTo("#hr-r",{rotation:0,svgOrigin:"540 1080"},{rotation:20,duration:3,ease:"none"},0);
 tl.to("#drop-eyes",{scaleY:.1,svgOrigin:"2 30",duration:0.07,repeat:1,yoyo:true},1.6);
 tl.to("#hr-d",{scale:9,duration:0.4,ease:"power3.in"},2.3);
-window.__timelines["hero"] = tl;
+const film = gsap.timeline({ paused: true });
+film.fromTo(tl, { time: 0 }, { time: 2.3, duration: 2.75, ease: "none", immediateRender: false }, 0);
+film.fromTo(tl, { time: 2.3 }, { time: 2.7, duration: 0.4, ease: "none", immediateRender: false }, 2.75);
+window.__timelines["hero"] = film;
 </script>
 </template>

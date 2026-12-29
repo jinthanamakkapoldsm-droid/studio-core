@@ -14,8 +14,17 @@ svg text{font-family:'Kanit';font-weight:700}
 .src{position:absolute;left:120px;font-size:30px;line-height:1.4;white-space:nowrap}
 `;
 const scenes = [];
+// Narrated cut (default): each scene's own clock is bent so picture changes land on the spoken line. Pairs are [scene time, film time].
+// node src/build.mjs --no-voice gives the 66 s version without narration.
+const VOICE = !process.argv.includes('--no-voice');
+const WARP = VOICE ? {
+  ask: [[1.2, 2.6], [2.6, 4.1], [3.6, 5]], hero: [[2.3, 2.75], [2.7, 3.15]], stall: [[2.75, 2.95], [5.6, 6.1]], sell: [[1.7, 2.15], [4.3, 4.85], [4.8, 5.35]],
+  refine: [[3.05, 3.6], [5.36, 6.1], [5.8, 6.54]], fuel: [[3, 3.35], [5.8, 7.1]], eat: [[2.1, 2.85], [4.3, 5.3], [5.9, 7]], loop: [[2.7, 3], [5.76, 5.95], [6.2, 6.39]],
+  pct: [[.48, .48], [.5, 1.7], [1.05, 2.25], [1.1, 2.6], [4.8, 6.4]], end: [[3.9, 3.9], [6.2, 7.2]],
+} : {};
 function scene(id, dur, css, html, js, pre = '') {
-  scenes.push([id, dur]);
+  const w = [[0, 0], ...(WARP[id] || [[dur, dur]])];
+  scenes.push([id, w.at(-1)[1], w]);
   fs.writeFileSync(`compositions/${id}.html`, `<template>
 <style>
 ${base}${css}</style>
@@ -28,7 +37,9 @@ const up = (s, at) => tl.fromTo(s, { y: 46, opacity: 0 }, { y: 0, opacity: 1, du
 const out = (s, at) => tl.to(s, { opacity: 0, duration: 0.16, ease: "power1.in" }, at);
 const pop = (s, o, at) => tl.fromTo(s, { scale: 0, svgOrigin: o }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" }, at);
 ${js}
-window.__timelines["${id}"] = tl;
+${WARP[id] ? `const film = gsap.timeline({ paused: true });
+${w.slice(1).map((p, i) => `film.fromTo(tl, { time: ${w[i][0]} }, { time: ${p[0]}, duration: ${+(p[1] - w[i][1]).toFixed(3)}, ease: "none", immediateRender: false }, ${w[i][1]});`).join("\n")}
+window.__timelines["${id}"] = film;` : `window.__timelines["${id}"] = tl;`}
 </script>
 </template>
 `);
@@ -230,7 +241,7 @@ tl.fromTo("#en-p",{rotation:0},{rotation:16,duration:0.5,ease:"power2.out"},0.3)
 tl.fromTo("#en-f",{y:270},{y:0,duration:2.4,ease:"none"},0.95);tl.to("#en-s",{strokeDashoffset:-460,duration:0.3,ease:"none"},3.3);tl.to("#en-p",{rotation:0,duration:0.5,ease:"power2.inOut"},3.4);
 tl.fromTo("#en-d",{scale:0},{scale:1,duration:0.5,ease:"back.out(1.8)"},0.8);tl.to("#en-d",{y:-34,duration:0.32,ease:"sine.out",repeat:13,yoyo:true},1.5);`);
 
-let at = 0; const order = scenes.map(([id, d]) => { const s = +at.toFixed(3); at += d; return { id, s, d }; }); const T = +at.toFixed(3);
+let at = 0; const order = scenes.map(([id, d, warp]) => { const s = +at.toFixed(3); at += d; return { id, s, d, warp }; }); const T = +at.toFixed(3);
 fs.writeFileSync('src/scenes.json', JSON.stringify({ total: T, scenes: order }, null, 1) + '\n');
 fs.writeFileSync('index.html', `<!doctype html>
 <html lang="th">
