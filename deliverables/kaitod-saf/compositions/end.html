@@ -1,0 +1,32 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#2A1A12}
+svg.art,canvas.art{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg text{font-family:'Kanit';font-weight:700}
+.l,.k{position:absolute;left:120px;white-space:nowrap;line-height:1.35}
+.l{top:306px;font-size:58px;font-weight:400}
+.k{top:378px;font-size:100px;font-weight:700}
+.src{position:absolute;left:120px;font-size:30px;line-height:1.4;white-space:nowrap}
+#root{background:#1E6B4E;color:#FFF1D6}#k{color:#FFB21A}#a{position:absolute;left:120px;top:540px;font-size:50px;line-height:1.4}#c{position:absolute;left:120px;top:720px;font-size:31px;line-height:1.45;width:700px}#c b{font-size:38px}</style>
+<div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+<svg class="art" id="en" viewBox="0 0 1080 1920" data-layout-ignore><defs><linearGradient id="en-oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD463"/><stop offset="1" stop-color="#F29200"/></linearGradient>
+<linearGradient id="en-old" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A65A12"/><stop offset="1" stop-color="#5A2A08"/></linearGradient>
+<linearGradient id="en-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6EA"/></linearGradient></defs><g transform="translate(600 1390) scale(1.15)"><g transform="translate(-380 -190)"><g id="en-p"><path d="M-200 0A200 130 0 0 0 200 0Z" fill="#33302E"/><ellipse rx="200" ry="40" fill="#4A4643"/><ellipse cy="4" rx="176" ry="30" fill="url(#en-old)"/><path d="M-200 0H-400" stroke="#33302E" stroke-width="30" stroke-linecap="round"/></g></g><path id="en-s" d="M-190-138C-90-130 0-90 0 210" stroke="#D97A00" stroke-width="24" fill="none" stroke-linecap="round"/><g transform="translate(0 90)"><path d="M-46-130H46V-70C110-40 120 0 120 40V210A30 30 0 0 1 90 240H-90A30 30 0 0 1-120 210V40C-120 0-110-40-46-70Z" fill="#fff" opacity=".35"/><clipPath id="en-c"><path d="M-46-130H46V-70C110-40 120 0 120 40V210A30 30 0 0 1 90 240H-90A30 30 0 0 1-120 210V40C-120 0-110-40-46-70Z"/></clipPath><g clip-path="url(#en-c)"><rect id="en-f" x="-130" y="-20" width="260" height="270" fill="url(#en-oil)"/></g></g></g><g transform="translate(850 1200) scale(.8)"><g id="en-d"><path d="M0-150C48-70 100-20 100 45A100 100 0 1 1-100 45C-100-20-48-70 0-150Z" fill="url(#en-oil)"/><path d="M-62 40A62 62 0 0 0-20 100" fill="none" stroke="#FFF6DA" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+<g id="end-eyes"><ellipse cx="-30" cy="30" rx="13" ry="17" fill="#2A1A12"/><ellipse cx="34" cy="30" rx="13" ry="17" fill="#2A1A12"/><circle cx="-26" cy="24" r="5" fill="#fff"/><circle cx="38" cy="24" r="5" fill="#fff"/></g><path d="M-14 62Q2 78 18 62" fill="none" stroke="#2A1A12" stroke-width="7" stroke-linecap="round"/></g></g></svg><div class="l" id="l">กระทะที่บ้านคุณล่ะ?</div><div class="k" id="k">อย่าเทลงท่อ</div><div id="a">เก็บใส่ขวด แล้วถามหา<br>จุดรับซื้อใกล้บ้าน</div><div id="c"><b>ตัวละครและเส้นทางเป็นเรื่องสมมติ<br>ภาพและเสียงสร้างด้วย AI</b><br>ข้อมูล: BSGF/บางจาก, การบินไทย, สผ., IATA (2569)</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const up = (s, at) => tl.fromTo(s, { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, at);
+const out = (s, at) => tl.to(s, { opacity: 0, duration: 0.16, ease: "power1.in" }, at);
+const pop = (s, o, at) => tl.fromTo(s, { scale: 0, svgOrigin: o }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" }, at);
+up("#l",0.02);up("#k",0.3);up("#a",0.5);tl.fromTo("#c",{opacity:0},{opacity:1,duration:0.2},0.6);
+tl.fromTo("#en-p",{rotation:0},{rotation:16,duration:0.5,ease:"power2.out"},0.3);tl.fromTo("#en-s",{strokeDasharray:460,strokeDashoffset:460},{strokeDashoffset:0,duration:0.3,ease:"none"},0.7);
+tl.fromTo("#en-f",{y:270},{y:0,duration:2.4,ease:"none"},0.95);tl.to("#en-s",{strokeDashoffset:-460,duration:0.3,ease:"none"},3.3);tl.to("#en-p",{rotation:0,duration:0.5,ease:"power2.inOut"},3.4);
+tl.fromTo("#en-d",{scale:0},{scale:1,duration:0.5,ease:"back.out(1.8)"},0.8);tl.to("#en-d",{y:-34,duration:0.32,ease:"sine.out",repeat:13,yoyo:true},1.5);
+window.__timelines["end"] = tl;
+</script>
+</template>

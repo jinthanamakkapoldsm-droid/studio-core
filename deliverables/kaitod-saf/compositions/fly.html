@@ -1,0 +1,35 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#2A1A12}
+svg.art,canvas.art{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg text{font-family:'Kanit';font-weight:700}
+.l,.k{position:absolute;left:120px;white-space:nowrap;line-height:1.35}
+.l{top:306px;font-size:58px;font-weight:400}
+.k{top:378px;font-size:100px;font-weight:700}
+.src{position:absolute;left:120px;font-size:30px;line-height:1.4;white-space:nowrap}
+#root{background:#0B2436;color:#FFF1D6}#k2{color:#FFB21A}.pin{position:absolute;left:0;top:0;font-size:44px;font-weight:700;white-space:nowrap;background:#E4412B;color:#fff;padding:2px 20px;border-radius:12px}</style>
+<div id="root" data-composition-id="fly" data-width="1080" data-height="1920">
+<canvas class="art" id="gl" width="1080" height="1920"></canvas><div class="pin" id="p1">กรุงเทพฯ</div><div class="pin" id="p2">สิงคโปร์</div><svg class="art" id="g2" viewBox="0 0 1080 1920" data-layout-ignore><defs><linearGradient id="g2-oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD463"/><stop offset="1" stop-color="#F29200"/></linearGradient>
+<linearGradient id="g2-old" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A65A12"/><stop offset="1" stop-color="#5A2A08"/></linearGradient>
+<linearGradient id="g2-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6EA"/></linearGradient></defs><linearGradient id="g2-s" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#0B2436"/><stop offset="1" stop-color="#0B2436" stop-opacity="0"/></linearGradient><rect width="1080" height="640" fill="url(#g2-s)"/><g id="g2-p"><g transform="scale(.3)"><path d="M-300 10L-420-150L-340-150L-200-20Z" fill="#FFB21A"/><path d="M-330 40C-300-50-180-70 0-70H230C330-70 400-20 400 20C400 60 330 80 230 80H-180C-260 80-330 70-330 40Z" fill="url(#g2-hull)"/><path d="M300-52C350-42 384-18 394 4H290Z" fill="#23506B"/><circle cx="-170" cy="-14" r="15" fill="#23506B"/><circle cx="-108" cy="-14" r="15" fill="#23506B"/><circle cx="-46" cy="-14" r="15" fill="#23506B"/><circle cx="16" cy="-14" r="15" fill="#23506B"/><circle cx="78" cy="-14" r="15" fill="#23506B"/><circle cx="140" cy="-14" r="15" fill="#23506B"/><circle cx="202" cy="-14" r="15" fill="#23506B"/><path d="M-330 44C-200 60 200 60 398 28C392 62 330 80 230 80H-180C-260 80-326 72-330 44Z" fill="#FFB21A"/><path d="M60 50L-120 230L-30 230L190 50Z" fill="#C7D5DB"/></g></g></svg><div class="l" id="l">บินไปส่งคน</div><div class="k" id="k">ที่สิงคโปร์</div><div class="l" id="l2">ขากลับ เครื่องบิน</div><div class="k" id="k2">พาคนมาด้วย</div>
+</div>
+<script src="assets/globe.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+const up = (s, at) => tl.fromTo(s, { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, at);
+const out = (s, at) => tl.to(s, { opacity: 0, duration: 0.16, ease: "power1.in" }, at);
+const pop = (s, o, at) => tl.fromTo(s, { scale: 0, svgOrigin: o }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" }, at);
+const view=Globe.create(document.querySelector("#gl")),s={p:0,z:0},q=x=>document.querySelector(x);
+const draw=()=>{const v=view.draw({lon:102.3,lat:7.4,dist:2.2-s.z*.06,p:s.p,shift:-60});const back=s.back?1:0;
+q("#g2-p").setAttribute("transform","translate("+v.plane+") rotate("+(v.ang+(back?180:0))+")"+(Math.abs(v.ang+(back?180:0))>90&&Math.abs(v.ang+(back?180:0))<270?" scale(1 -1)":""));
+q("#p1").style.transform="translate("+(v.bkk[0]-250)+"px,"+(v.bkk[1]-30)+"px)";q("#p2").style.transform="translate("+(v.sin[0]-250)+"px,"+(v.sin[1]-84)+"px)";};
+tl.fromTo(s,{z:0},{z:1,duration:4.4,ease:"none",onUpdate:()=>{s.back=tl.time()>=2;draw()}},0);
+tl.fromTo(s,{p:0.001},{p:1,duration:1.6,ease:"power2.inOut"},0.15);tl.to(s,{p:0.02,duration:1.7,ease:"power2.inOut"},2.2);
+draw();up("#l",0.1);up("#k",0.25);out(["#l","#k"],1.85);up("#l2",2.05);up("#k2",2.25);
+window.__timelines["fly"] = tl;
+</script>
+</template>

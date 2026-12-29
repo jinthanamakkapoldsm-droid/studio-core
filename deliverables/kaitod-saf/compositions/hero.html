@@ -1,0 +1,34 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#2A1A12}
+svg.art,canvas.art{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg text{font-family:'Kanit';font-weight:700}
+.l,.k{position:absolute;left:120px;white-space:nowrap;line-height:1.35}
+.l{top:306px;font-size:58px;font-weight:400}
+.k{top:378px;font-size:100px;font-weight:700}
+.src{position:absolute;left:120px;font-size:30px;line-height:1.4;white-space:nowrap}
+#root{background:#0B2436;color:#FFF1D6}#k{color:#FFB21A}</style>
+<div id="root" data-composition-id="hero" data-width="1080" data-height="1920">
+<svg class="art" id="hr" viewBox="0 0 1080 1920" data-layout-ignore><defs><linearGradient id="hr-oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD463"/><stop offset="1" stop-color="#F29200"/></linearGradient>
+<linearGradient id="hr-old" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A65A12"/><stop offset="1" stop-color="#5A2A08"/></linearGradient>
+<linearGradient id="hr-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6EA"/></linearGradient></defs><g id="hr-r"><path d="M540 1080L2140 1080L2119.563653401003 1334.9091305827935Z" fill="#14384F"/><path d="M540 1080L2018.2072520180589 1692.2934917841435L1901.7770286433147 1919.978168918327Z" fill="#14384F"/><path d="M540 1080L1671.370849898476 2211.370849898476L1476.6721958141861 2377.168145457107Z" fill="#14384F"/><path d="M540 1080L1152.2934917841437 2558.207252018059L908.9675121269472 2636.876030708563Z" fill="#14384F"/><path d="M540 1080L540.0000000000001 2680L285.0908694172067 2659.563653401003Z" fill="#14384F"/><path d="M540 1080L-72.29349178414361 2558.207252018059L-299.9781689183268 2441.7770286433147Z" fill="#14384F"/><path d="M540 1080L-591.3708498984759 2211.370849898476L-757.1681454571074 2016.6721958141861Z" fill="#14384F"/><path d="M540 1080L-938.2072520180589 1692.293491784144L-1016.8760307085633 1448.967512126947Z" fill="#14384F"/><path d="M540 1080L-1060 1080.0000000000002L-1039.5636534010032 825.0908694172065Z" fill="#14384F"/><path d="M540 1080L-938.2072520180589 467.7065082158565L-821.7770286433147 240.0218310816732Z" fill="#14384F"/><path d="M540 1080L-591.3708498984763 -51.37084989847585L-396.67219581418624 -217.16814545710713Z" fill="#14384F"/><path d="M540 1080L-72.29349178414452 -398.2072520180584L171.03248787305222 -476.8760307085631Z" fill="#14384F"/><path d="M540 1080L539.9999999999997 -520L794.9091305827935 -499.5636534010032Z" fill="#14384F"/><path d="M540 1080L1152.293491784144 -398.2072520180586L1379.9781689183274 -281.7770286433142Z" fill="#14384F"/><path d="M540 1080L1671.3708498984759 -51.37084989847631L1837.1681454571071 143.32780418581376Z" fill="#14384F"/><path d="M540 1080L2018.2072520180584 467.70650821585537L2096.876030708563 711.0324878730521Z" fill="#14384F"/></g><g transform="translate(540 1080) scale(2.3)"><g id="hr-d"><path d="M0-150C48-70 100-20 100 45A100 100 0 1 1-100 45C-100-20-48-70 0-150Z" fill="url(#hr-oil)"/><path d="M-62 40A62 62 0 0 0-20 100" fill="none" stroke="#FFF6DA" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+<g id="drop-eyes"><ellipse cx="-30" cy="30" rx="13" ry="17" fill="#2A1A12"/><ellipse cx="34" cy="30" rx="13" ry="17" fill="#2A1A12"/><circle cx="-26" cy="24" r="5" fill="#fff"/><circle cx="38" cy="24" r="5" fill="#fff"/></g><path d="M-14 62Q2 78 18 62" fill="none" stroke="#2A1A12" stroke-width="7" stroke-linecap="round"/></g></g></svg><div class="l" id="l">งั้นลองตาม</div><div class="k" id="k">น้ำมันหยดนี้</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const up = (s, at) => tl.fromTo(s, { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, at);
+const out = (s, at) => tl.to(s, { opacity: 0, duration: 0.16, ease: "power1.in" }, at);
+const pop = (s, o, at) => tl.fromTo(s, { scale: 0, svgOrigin: o }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" }, at);
+up("#l",0.05);up("#k",0.3);
+tl.fromTo("#hr-d",{y:-620,scaleY:1.25,scaleX:.85},{y:0,scaleY:1.25,scaleX:.85,duration:0.32,ease:"power2.in"},0);
+tl.to("#hr-d",{scaleY:.78,scaleX:1.16,duration:0.1,ease:"power2.out"},0.32);tl.to("#hr-d",{scaleY:1,scaleX:1,duration:0.6,ease:"elastic.out(1,0.45)"},0.42);
+tl.fromTo("#hr-r",{rotation:0,svgOrigin:"540 1080"},{rotation:20,duration:3,ease:"none"},0);
+tl.to("#drop-eyes",{scaleY:.1,svgOrigin:"2 30",duration:0.07,repeat:1,yoyo:true},1.6);
+tl.to("#hr-d",{scale:9,duration:0.4,ease:"power3.in"},2.3);
+window.__timelines["hero"] = tl;
+</script>
+</template>
