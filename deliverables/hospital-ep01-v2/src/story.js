@@ -1,6 +1,6 @@
 // What happens when, all hung on the narration (timing.mjs). Coordinates are three.js (x right, y up, z toward the viewer).
 import { at, end, chapter as C, TOTAL } from './timing.mjs';
-export { TOTAL };
+export { TOTAL, at };
 const G = .1, F1 = .28, F4 = 4.03, V = -60, Z = 60, never = 1e9;
 // SHOW[group or part] = list of [start, build seconds, end, leave seconds]; a part name wins over its group; anything not listed is always there.
 const inVillage = [[-1, .01, at.b1 - .05, .01], [at.b2 - .15, .01, C.c, .01]], onTrip = [[at.b1 - .1, .01, at.b2 - .15, .01]];

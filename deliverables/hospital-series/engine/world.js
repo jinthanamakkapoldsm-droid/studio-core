@@ -1,4 +1,5 @@
 // The hospital diorama in 3D. Geometry comes from the series' Blender model (hospital-series/model).
+// 'story' is the episode's src/story.js (build.sh points it there); it may export extra(kit) for props of its own.
 // draw(t) is a pure function of film time t : camera, what is built, day/night, fire, trucks, people. All times live in story.js.
 import * as T from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -7,13 +8,15 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import BIN from '../../hospital-series/model/hospital-mesh.bin';
-import IDX from '../../hospital-series/model/hospital-mesh.json';
-import BIN2 from '../../hospital-series/model/village-mesh.bin';
-import IDX2 from '../../hospital-series/model/village-mesh.json';
-import { SHOW, NIGHT, BLACKOUT, FIRE, WINDOWS, CAM, SUN, PEOPLE, TRUCKS, ANCHORS, TOTAL } from './story.js';
+import BIN from '../model/hospital-mesh.bin';
+import IDX from '../model/hospital-mesh.json';
+import BIN2 from '../model/village-mesh.bin';
+import IDX2 from '../model/village-mesh.json';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import * as STORY from 'story';
+const never = 1e9, { SHOW, NIGHT = [[never, 1, never, 1, 0]], BLACKOUT = [never, never], FIRE = [never, never], WINDOWS = -1, GHOST = [never, never], CAM, SUN, PEOPLE, TRUCKS = [], ANCHORS, TOTAL } = STORY;
 export { TOTAL };
-export { at } from './timing.mjs';
+export const at = STORY.at;
 
 const clamp = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -72,6 +75,20 @@ export function create(canvas) {
 
   // geometry: one BufferGeometry per Blender object, grouped by the name before "__"
   const mats = {}, groups = {}, parts = {};
+  const reg = (name, g, material, mat = '') => {
+    g.computeBoundingBox();
+    const mesh = new T.Mesh(g, material);
+    const inside = /^(f\d__(slab|back|left|right|bed|div|blanket|desk)|or__)/.test(name);   // rooms glow warm when the power is on
+    if (inside) { mesh.material = material.clone(); mesh.material.emissive = material.color.clone().multiply(new T.Color('#FFE3B8')); mesh.userData.room = true; }
+    mesh.castShadow = !(mat === 'glass' || mat === 'panel'); mesh.receiveShadow = true;
+    const key = name.split('__')[0];
+    if (!groups[key]) { groups[key] = new T.Group(); scene.add(groups[key]); }
+    // pivot each part at its own base so it can drop in and settle
+    const bb = g.boundingBox, base = new T.Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2);
+    g.translate(-base.x, -base.y, -base.z); mesh.position.copy(base);
+    mesh.name = name; groups[key].add(mesh); parts[name] = mesh; mesh.userData.base = base.clone();
+    return mesh;
+  };
   for (const [bin, idx] of [[BIN, IDX], [BIN2, IDX2]]) {
   const f32 = new Float32Array(bin.buffer, bin.byteOffset, bin.byteLength / 4);
   for (const [name, m] of Object.entries(idx.materials)) {
@@ -83,22 +100,12 @@ export function create(canvas) {
     const g = new T.BufferGeometry(), a = f32.subarray(start * 6, (start + n) * 6);
     const ib = new T.InterleavedBuffer(a, 6);
     g.setAttribute('position', new T.InterleavedBufferAttribute(ib, 3, 0)); g.setAttribute('normal', new T.InterleavedBufferAttribute(ib, 3, 3));
-    g.computeBoundingBox();
-    const mesh = new T.Mesh(g, (mat === 'win' || mat === 'truck' || mat === 'lampw' || mat === 'panel' || mat === 'red' || mat === 'orange' || mat === 'yellow' || mat === 'blueline') ? mats[mat].clone() : mats[mat]);
-    const inside = /^(f\d__(slab|back|left|right|bed|div|blanket|desk)|or__)/.test(name);   // rooms glow warm when the power is on
-    if (inside) { mesh.material = mats[mat].clone(); mesh.material.emissive = mats[mat].color.clone().multiply(new T.Color('#FFE3B8')); mesh.userData.room = true; }
-    mesh.castShadow = !(mat === 'glass' || mat === 'panel'); mesh.receiveShadow = true;
-    const key = name.split('__')[0];
-    if (!groups[key]) { groups[key] = new T.Group(); scene.add(groups[key]); }
-    // pivot each part at its own base so it can drop in and settle
-    const bb = g.boundingBox, base = new T.Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2);
-    g.translate(-base.x, -base.y, -base.z); mesh.position.copy(base);
-    mesh.name = name; groups[key].add(mesh); parts[name] = mesh; mesh.userData.base = base.clone();
+    reg(name, g, (mat === 'win' || mat === 'truck' || mat === 'lampw' || mat === 'panel' || mat === 'red' || mat === 'orange' || mat === 'yellow' || mat === 'blueline' || (STORY.GHOST && /^(f\d|roof)__/.test(name))) ? mats[mat].clone() : mats[mat], mat);
   }
   }
 
   // little people: capsule body + head, no faces
-  const pmat = { patient: new T.MeshStandardMaterial({ color: '#F3F1EC', roughness: .7 }), staff: new T.MeshStandardMaterial({ color: '#1C8C93', roughness: .7 }),
+  const pmat = { patient: new T.MeshStandardMaterial({ color: '#F3F1EC', roughness: .7 }), staff: new T.MeshStandardMaterial({ color: '#1C8C93', roughness: .7 }), officer: new T.MeshStandardMaterial({ color: '#2F4E86', roughness: .7 }), owner: new T.MeshStandardMaterial({ color: '#7B5CC4', roughness: .7 }),
     town: new T.MeshStandardMaterial({ color: '#7FA88B', roughness: .7 }), town2: new T.MeshStandardMaterial({ color: '#6E8FD8', roughness: .7 }),
     metal: new T.MeshStandardMaterial({ color: '#7C8A94', roughness: .5 }), skin: new T.MeshStandardMaterial({ color: '#E8B48C', roughness: .8 }),
     granny: new T.MeshStandardMaterial({ color: '#E0A21B', roughness: .7 }), kid: new T.MeshStandardMaterial({ color: '#D9574A', roughness: .7 }), hair: new T.MeshStandardMaterial({ color: '#F4F4F2', roughness: .9 }), darkhair: new T.MeshStandardMaterial({ color: '#3A2A22', roughness: .9 }), bin: new T.MeshStandardMaterial({ color: '#FF8A3D', roughness: .6 }) };
@@ -121,6 +128,14 @@ export function create(canvas) {
     } else { add(bodyG, pmat[p.kind], 0, .34, 0); add(headG, pmat.skin, 0, .78, 0); }
     if (p.scale) o.scale.setScalar(p.scale); o.visible = false; scene.add(o); return { ...p, o };
   });
+
+  // the episode's own props. box/cyl take the centre and full size; parts obey SHOW by name like everything else
+  const cmat = {}, paint = c => cmat[c] ??= mats[c] || new T.MeshStandardMaterial({ color: c, roughness: .7 });
+  const kit = { T, scene, reg, paint, mats, parts, groups, clamp, ease, lerp, bodyG, headG,
+    box: (n, [x, y, z], [w, h, d], c, r = .05) => reg(n, new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)).translate(x, y, z), paint(c)),
+    cyl: (n, [x, y, z], rad, h, c, top = rad) => reg(n, new T.CylinderGeometry(top, rad, h, 32).translate(x, y, z), paint(c)),
+    truck: tint => { const o = groups.truck.clone(); o.traverse(m => { if (m.isMesh && /body|cab|bed/.test(m.name)) { m.material = m.material.clone(); m.material.color.set(tint); } }); scene.add(o); return o; } };
+  const extra = STORY.extra ? STORY.extra(kit) : null;
 
   // pickups: copies of the truck group
   const trucks = TRUCKS.map(k => { const o = groups.truck.clone(); o.traverse(m => { if (m.isMesh && k.tint && /body|cab|bed/.test(m.name)) { m.material = m.material.clone(); m.material.color.set(k.tint); } }); scene.add(o); return { ...k, o }; });
@@ -158,6 +173,8 @@ export function create(canvas) {
       mesh.position.set(mesh.userData.base.x, mesh.userData.base.y + drop, mesh.userData.base.z);
       mesh.scale.set(1, flat ? 1 : Math.max(.02, Math.min(k, 1.15)), 1);
     }
+    const ghost = t >= GHOST[0] && t < GHOST[1];
+    if (STORY.GHOST) for (const [name, mesh] of Object.entries(parts)) if (/^(f\d|roof)__/.test(name)) { const m = mesh.material; if (m.transparent !== (ghost || m.userData.a0 < 1)) m.needsUpdate = true; m.userData.a0 ??= m.opacity; m.transparent = ghost || m.userData.a0 < 1; m.opacity = ghost ? .3 : m.userData.a0; mesh.castShadow = !ghost; }
     // day / night
     const night = Math.max(...NIGHT.map(n => win(n, t) * n[4])), blackout = t >= BLACKOUT[0] && t < BLACKOUT[1] ? 1 : 0;
     scene.background.copy(SKY).lerp(NIGHT_SKY, night);
@@ -192,14 +209,15 @@ export function create(canvas) {
       const u = clamp(d / p.len[i]);
       p.o.position.set(...[0, 1, 2].map(j => lerp(path[i][j], path[i + 1][j], u)));
       p.o.position.y += Math.abs(Math.sin(t * (p.kind === 'granny' ? 5 : 9) + p.t0)) * .05 * (k > 0 && k < 1 && !/Bed|Lying|cart/.test(p.kind));
-      p.o.rotation.y = p.face != null ? p.face * Math.PI / 180 : Math.atan2(path[i + 1][0] - path[i][0], path[i + 1][2] - path[i][2]);
+      p.o.rotation.y = p.face != null ? p.face * Math.PI / 180 : Math.atan2(path[i + 1][0] - path[i][0], path[i + 1][2] - path[i][2]) + (k >= 1 && p.turn ? p.turn * Math.PI / 180 : 0);
     }
+    const xkey = extra ? extra(t) : '';
     // camera
     const c = camAt(t); cam.position.copy(c.pos); cam.lookAt(c.tgt);
     const sc = SUN.filter(q => q[0] <= t).pop() || SUN[0]; sun.target.position.set(sc[1], 0, sc[2]); sun.position.set(sc[1] - 26, 40, sc[2] + 22);
     lens.uniforms.seed.value = Math.floor(t * 30) % 97;
     // the sun never moves, so the shadow map only needs redrawing when something in the scene did
-    let key = sc.join(); for (const m of Object.values(parts)) key += m.visible ? m.position.y.toFixed(4) + m.scale.y.toFixed(4) : '-';
+    let key = sc.join() + xkey + ghost; for (const m of Object.values(parts)) key += m.visible ? m.position.y.toFixed(4) + m.scale.y.toFixed(4) : '-';
     for (const p of people) key += p.o.visible ? p.o.position.toArray().map(v => v.toFixed(4)).join() + p.o.rotation.y.toFixed(3) : '-';
     for (const k of trucks) key += k.o.visible ? k.o.position.x.toFixed(4) : '-';
     if (key !== shadowKey) { shadowKey = key; r.shadowMap.needsUpdate = true; }
