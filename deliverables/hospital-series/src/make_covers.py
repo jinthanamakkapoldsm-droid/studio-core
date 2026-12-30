@@ -25,7 +25,7 @@ for n in eps:
 .top{{position:absolute;left:110px;top:300px;display:flex;gap:20px;font-size:48px}}
 .top b{{background:{col};color:#fff;padding:10px 34px 14px;border-radius:50px}}.top i{{font-style:normal;background:#fff;color:{col};padding:10px 34px 14px;border-radius:50px}}
 .h{{position:absolute;left:110px;top:420px;width:880px;font-size:{102 if max(map(len, lines)) < 17 else 90}px;line-height:1.32;color:#fff;background:{col};border-radius:36px;padding:26px 44px 38px}}
-.s{{position:absolute;left:110px;bottom:330px;font-size:40px;color:#fff;background:rgba(18,48,58,.82);padding:10px 30px 14px;border-radius:40px}}</style>
+.s{{position:absolute;left:110px;bottom:225px;font-size:40px;color:#fff;background:rgba(18,48,58,.82);padding:10px 30px 14px;border-radius:40px}}</style>
 <div class="bar"></div><div class="top"><b>EP {n}/68</b><i>{html.escape(name)}</i></div><div class="h">{'<br>'.join(lines)}</div><div class="s">ซีรีส์ สร้างโรงพยาบาล</div>'''
     f = f'/tmp/cover{n}.html' if not os.environ.get('TMPDIR') else f"{os.environ['TMPDIR']}/cover{n}.html"
     open(f, 'w').write(page); jobs.append([f, os.path.abspath(f'{R}/covers/ep{n:02d}.png')])

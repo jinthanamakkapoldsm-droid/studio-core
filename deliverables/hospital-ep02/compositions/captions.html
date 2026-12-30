@@ -6,8 +6,8 @@
 @font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
 #root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
 #badge{position:absolute;left:120px;top:232px;font-size:32px;font-weight:700;color:#fff;background:#1C8C93;padding:6px 24px 9px;border-radius:30px}
-.cap{position:absolute;left:120px;top:392px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:58px;line-height:1.36;font-weight:700}
-.p{display:inline-block;margin-right:14px}.k{color:#1C8C93}
+.cap{position:absolute;left:120px;top:392px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:56px;line-height:1.38;font-weight:700}
+.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:#1C8C93}
 #check{position:absolute;left:120px;top:308px;width:840px;display:flex;gap:12px;opacity:0}
 .ck{flex:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:31px;background:#fff;font-size:30px;font-weight:700;white-space:nowrap;padding:0 14px 4px;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative}
 .dot{position:relative;width:32px;height:32px;border-radius:50%;border:4px solid #A9BCC2;flex:none;top:2px}
@@ -81,7 +81,7 @@ tl.fromTo("#check",{y:-20,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.ou
 tl.to("#ck0 i",{scale:1,duration:.3,ease:"back.out(2)"},29.1);tl.to("#ck0 svg",{opacity:1,duration:.15},29.2);tl.fromTo("#ck0",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},29.1);
 tl.to("#ck1 i",{scale:1,duration:.3,ease:"back.out(2)"},43.23);tl.to("#ck1 svg",{opacity:1,duration:.15},43.33);tl.fromTo("#ck1",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},43.23);
 tl.to("#ck2 i",{scale:1,duration:.3,ease:"back.out(2)"},62);tl.to("#ck2 svg",{opacity:1,duration:.15},62.1);tl.fromTo("#ck2",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},62);
-tl.fromTo("#key",{y:20,opacity:0},{y:0,opacity:1,duration:.3},22.97);tl.to("#key",{opacity:0,duration:.2},30.1);
+tl.fromTo("#key",{y:20,opacity:0},{y:0,opacity:1,duration:.3},22.97);tl.to("#key",{opacity:0,duration:.2},25.4);
 tl.fromTo("#ck0",{scale:1},{scale:1.1,duration:.18,yoyo:true,repeat:1,immediateRender:false},90.39);tl.fromTo("#ck1",{scale:1},{scale:1.1,duration:.18,yoyo:true,repeat:1,immediateRender:false},91.84);tl.fromTo("#ck2",{scale:1},{scale:1.1,duration:.18,yoyo:true,repeat:1,immediateRender:false},93.29);
 tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},103.6);tl.to("#disc",{opacity:1,duration:.3},103.8);
 window.__timelines["captions"] = tl;
