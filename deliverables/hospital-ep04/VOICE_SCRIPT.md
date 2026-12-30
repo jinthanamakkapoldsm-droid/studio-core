@@ -52,12 +52,12 @@
 ข้อความเล็กบนจอ: ช่วง 1 "จำนวนครั้ง: สำรวจทั้งประเทศ ปี 2564 · รายได้: ตัวอย่างหนึ่งเครือ ปี 2568" ช่วง 4 "ตัวเลขทั้งอุตสาหกรรมจากรายงานปี 2563 ปัดเศษ" และช่วง 6 "กองเหรียญวาดให้เห็นภาพ ไม่ใช่สัดส่วนจริง"
 
 ## ที่มาของตัวเลข
-อ่านจากผลค้นหา ยังไม่ได้เปิดเอกสารต้นฉบับ ไม่เอ่ยชื่อโรงพยาบาลในคลิป
+ไม่เอ่ยชื่อโรงพยาบาลในคลิป เปิดต้นฉบับแล้ว 30 ธ.ค. 2569: ไทยนครินทร์ และ Kaohoon ส่วนสำนักงานสถิติแห่งชาติ BDMS และวิจัยกรุงศรี อ่านจากผลค้นหา เพราะเว็บไม่ให้โปรแกรมเปิด **ต้องมีคนเปิดดูในเบราว์เซอร์ก่อนโพสต์**
 
 | บรรทัด | ตัวเลข | แหล่ง |
 |---|---|---|
 | 1–2 | ปี 2564 คนไข้นอก 58.5 ล้านครั้ง (96.2%) คนไข้ใน 2.3 ล้านครั้ง (3.8%) ผลค้นหาเขียนหน่วยว่า "ราย" จึงต้องเช็กว่านับเป็นครั้งหรือเป็นคน [VERIFY] | [สำนักงานสถิติแห่งชาติ สำรวจ พ.ศ. 2565](https://www.nso.go.th/nsoweb/storage/survey_detail/2023/20230628104717_82127.pdf), [ThailandPlus](https://www.thailandplus.tv/archives/671373) |
-| 3, 13 | รายได้คนไข้ใน 51% (เครือใหญ่ 9 เดือนแรกปี 2568) และ 42% (โรงพยาบาลเดี่ยว ราวปี 2566) เป็นของสองบริษัท ไม่ใช่ทั้งประเทศ และคนละปีกับบรรทัด 1–2 จึงใช้คำว่า "อาจ" | [BDMS Investor Presentation 3Q25](https://bdms.listedcompany.com/misc/PRESN/20251201-bdms-investor-presentation-3q2025.pdf), [ไทยนครินทร์](https://thainakarin.co.th/wp-content/uploads/2024/05/2.ลักษณะของการประกอบธุรกิจ-Nature-of-Business.pdf) |
+| 3, 13 | รายได้คนไข้ใน 51% (เครือใหญ่ 9 เดือนแรกปี 2568) และ 41.2% (โรงพยาบาลเดี่ยว ปี 2566 ยืนยันจากต้นฉบับ ปี 2565 ได้ 44.8% และปี 2564 ได้ 40.7%) เป็นของสองบริษัท ไม่ใช่ทั้งประเทศ และคนละปีกับบรรทัด 1–2 จึงใช้คำว่า "อาจ" | [BDMS Investor Presentation 3Q25](https://bdms.listedcompany.com/misc/PRESN/20251201-bdms-investor-presentation-3q2025.pdf), [ไทยนครินทร์](https://thainakarin.co.th/wp-content/uploads/2024/05/2.ลักษณะของการประกอบธุรกิจ-Nature-of-Business.pdf) |
 | 15–17 | ยา 35.2% รักษา 20.0% แล็บและเอกซเรย์ 13.7% ห้อง 8.5% อื่นๆ 22.6% รวม 100% รายงานออก ก.ย. 2563 ข้อมูลเก่า ต้องหาปีใหม่กว่า [VERIFY] | [วิจัยกรุงศรี](https://www.krungsri.com/en/research/industry/industry-outlook/services/Private-Hospitals/IO/io-Private-Hospitals) |
-| 20–21 | เครือหนึ่ง: จ่ายเอง 48% ประกัน 38% ประกันสังคม 3% อีกเครือ: ประกันสังคม 4,149 จาก 12,025 ล้านบาท = 35% (ปี 2568 คำนวณเอง) | [BDMS 3Q25](https://bdms.listedcompany.com/misc/PRESN/20251201-bdms-investor-presentation-3q2025.pdf), [Thanachart](https://tnsthinkwebcontent.thanachartsec.com/wp-content/uploads/2025/12/BDMS251216E.pdf), [Kaohoon](https://www.kaohooninternational.com/markets/578050) |
+| 20–21 | เครือหนึ่ง: จ่ายเอง 48% ประกัน 38% ประกันสังคม 3% อีกเครือ: ประกันสังคม 4,149 จาก 12,025 ล้านบาท = 34.5% (ปี 2568 ยืนยันจากต้นฉบับ คำนวณเอง) | [BDMS 3Q25](https://bdms.listedcompany.com/misc/PRESN/20251201-bdms-investor-presentation-3q2025.pdf), [Thanachart](https://tnsthinkwebcontent.thanachartsec.com/wp-content/uploads/2025/12/BDMS251216E.pdf), [Kaohoon](https://www.kaohooninternational.com/markets/578050) |
 | 5–12, 22–24 | อธิบายหลักการ ไม่มีตัวเลข | ให้ผู้รู้ด้านการเงินโรงพยาบาลอ่านทวน |
