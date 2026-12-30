@@ -138,7 +138,7 @@ export function extra({ T, scene, box, cyl, reg, paint, clamp, ease, lerp, bodyG
     coins.forEach((m, i) => { if (m.visible && t > at.e2 + 1.7 + (17 - i) * .22) { m.visible = false; } key += m.visible ? 1 : 0; });
     const onMeet = t >= C.f && t < C.g; for (const o of [paper, ink, tick, stamp]) o.visible = onMeet;
     if (onMeet) { const u = ease(clamp((t - at.f2 - 2.3) / 1.1)); paper.position.set(lerp(ex + 5.6, ex, u), lerp(1.3, .95, u) + Math.sin(u * Math.PI) * 1.6, lerp(ez - 1.6, ez + 6.9, u)); paper.scale.setScalar(lerp(.45, 1, u));
-      const d = clamp((t - HIT + .28) / .28), b = clamp((t - HIT - .18) / .4); stamp.position.set(ex + .35 + b * 2.1, 1.0 + (1 - d * d) * 2.4 + Math.sin(b * Math.PI) * 1.1 - b * .1, ez + 7.5); stamp.visible = t > at.f2 + 2.6;
+      const d = clamp((t - HIT + .28) / .28), b = clamp((t - HIT - .18) / .4); stamp.position.set(ex + .35 + b * 2.1, 1.0 + (1 - d * d) * 2.4 + Math.sin(b * Math.PI) * 1.1 - b * .1, ez + 7.5); stamp.visible = t > at.f2 + 3.45;
       ink.visible = tick.visible = t >= HIT; ink.position.set(ex + .35, 1.0, ez + 7.5); tick.position.set(ex + .35, 1.0, ez + 7.5); key += paper.position.x.toFixed(3) + stamp.position.y.toFixed(3) + stamp.position.x.toFixed(3); }
     return key;
   };
