@@ -32,11 +32,11 @@ export function extra(kit) {
   for (const [x, z] of [[-8, -12], [-4.5, -12]]) box(`er__mon${x}`, [hx + x + 1.3, 1.6, hz + z - 1.6], [.9, .7, .15], 'dark', .03);
   const FIVE = ['granny', 'guest', 'fever', 'five'];
   // ---- a: a queue, and the last one passes everybody
-  FIVE.forEach((r, i) => { actor(person(r), [[.1 + i * .1, hx, g, hz + 1.6 + i * 2.5 + 2], [.8 + i * .1, hx, g, hz + 1.6 + i * 2.5, 180]], .1, at.a2 - .1, { pop: true }); actor(person(r), [[at.a2 - .1, hx, g, hz + 1.6 + i * 2.5, 180], [at.a2 + 1.3, hx - 7.2 + i * 3.4 + (i > 1 ? 2.4 : 0), g, hz + 6.4, 0]], at.a2 - .1, C.b); });
+  FIVE.forEach((r, i) => { actor(person(r), [[.1 + i * .1, hx, g, hz + 1.6 + i * 2.5 + 2], [.8 + i * .1, hx, g, hz + 1.6 + i * 2.5, 180]], .1, at.a2 - .1, { pop: true }); actor(person(r), [[at.a2 - .1, hx, g, hz + 1.6 + i * 2.5, 180], [at.a2 + 1.3, hx - 7.2 + i * 3.4 + (i > 1 ? 3.8 : 0), g, hz + 6.4, 0]], at.a2 - .1, C.b); });
   actor(bed('sick', { push: 1 }), [[.6, hx, g, hz + 19], [1.6, hx, g, hz + 13.4, 180], [at.a1 + .5, hx, g, hz + 13.4, 180], [at.a1 + 1.1, hx + 3.4, g, hz + 11], [at.a1 + 2.1, hx + 3.4, g, hz + 3], [at.a1 + 2.8, hx + .4, F, hz - 2]], .6, at.a2 - .1);
   actor(bed('sick', { push: 1 }), [[at.a2 - .1, hx + .1, g, hz + 11], [at.a2 + 1.2, hx + .1, g, hz + 6.4, 0]], at.a2 - .1, C.b);
-  actor(person('nurse'), [[at.a3 - .2, hx - 2, F, hz - 3], [at.a3 + .8, hx - 5.4, g, hz + 1.8], [at.a3 + 1.0, hx - 5.4, g, hz + 3.2, 20], [at.a3 + 2.8, hx + 6.6, g, hz + 3.2, 0]], at.a3 - .2, C.b);
-  [0, 1, 2, 3, 4].forEach(i => show(ringOf(hx - 7.2 + [0, 3.4, 7.3, 9.2, 12.6][i], .22, hz + 6.4, 1.25, '#C4490E', .1), at.a3 + 1.1 + i * .33, C.b, 'pop'));
+  actor(person('nurse'), [[at.a3 - .2, hx - 2, F, hz - 3], [at.a3 + .8, hx - 5.4, g, hz + 1.8], [at.a3 + 1.0, hx - 5.4, g, hz + 3.2, 20], [at.a3 + 2.8, hx + 5.1, g, hz + 3.2, 0]], at.a3 - .2, C.b);
+  [0, 1, 2, 3, 4].forEach(i => show(ringOf(hx - 7.2 + [0, 3.4, 7.3, 10.6, 14][i], .22, hz + 6.4, 1.25, '#C4490E', .1), at.a3 + 1.1 + i * .33, C.b, 'pop'));
   for (const [r, x, z, f] of [['doctor', -6.6, -9.4, 90], ['nurse', -4, -12, 0], ['nurse', 6, -10, -60]]) actor(person(r), [[-1, hx + x, F, hz + z, f]], -1, C.b);
   // ---- b, c: five steps, the tallest cannot wait
   board('steps', STEPS, 25, 34, '#CFE6A8'); const RAMP = ['#B8370A', '#D9673A', '#EBA077', '#F3CDB4', '#F8E6DA'], T0 = [at.b0, at.b2, at.b4, at.c0, at.c1], rest = -9;

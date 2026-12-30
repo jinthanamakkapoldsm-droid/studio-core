@@ -21,7 +21,7 @@ export const SUN = [[-1, ...OPD], [C.e, ...FLOORS], [cE2, ...OPD]];
 export const PEOPLE = [];
 export const ANCHORS = {
   ...Object.fromEntries(ST.map(([x, z], i) => ['n' + i, [hx + x, 3.2, hz + z - 2.2]])), ...Object.fromEntries(ST.map(([x, z], i) => ['m' + i, [hx + x + 2.6 * (x < 0 ? 1 : -1), 2.3, hz + z + .4]])),
-  clock: [hx, 7.6, hz - 16.6], back: [hx - 1, 1.2, hz - 9], bp: [hx - 9.2, 2.6, hz], blood: [hx + 5.6, 2.6, hz - 10.6], ray: [hx + 9.6, 4.8, hz - 12.4], wait: [hx + 5, 2.7, hz - 6.2], wait2: [hx + 1.2, 2.8, hz + 1.6], screen: [hx, 5.4, hz - 4.6], res: [hx - 5.4, 2.8, hz - 10], seven: [hx, 1, hz + 2],
+  clock: [hx, 5.6, hz - 16.6], back: [hx - 1, 1.2, hz - 9], bp: [hx - 9.2, 2.6, hz], blood: [hx + 5.6, 2.6, hz - 10.6], ray: [hx + 9.6, 4.8, hz - 12.4], wait: [hx + 5, 2.7, hz - 6.2], wait2: [hx + 1.2, 2.8, hz + 1.6], screen: [hx, 5.4, hz - 4.6], res: [hx - 5.4, 2.8, hz - 10], seven: [hx, 1, hz + 2],
   far: [fx + 4, 12.6, fz - 3], knee: [fx - 8.2, 2.6, fz + 5.4], near: [fx, 3.2, fz + 2], gran: [hx, 2.8, hz + 12], amb: [hx + 2, 4.0, hz + 18.6],
 };
 
@@ -35,7 +35,7 @@ export function extra(kit) {
   box('opd__xr1', [hx + 9.8, 2.2, hz - 13.4], [.5, 3.8, .6], '#FFFFFF', .05); box('opd__xr2', [hx + 9.2, 3.2, hz - 13.2], [1.9, 2.0, .24], 'dark', .05); [0, 1, 2, 3].forEach(i => box(`opd__md${i}`, [hx + 5.4 + i * 1.3, 2.4, hz + 4.2], [.9, .8, .5], ['#FF8A3D', '#2B6FC4', '#3FA35B', '#F2B632'][i], .05)); box('opd__mds', [hx + 7.4, 1.9, hz + 4.2], [5.6, .14, .8], 'wood', .02);
   seats('opd', hx - 2.4, hz - 1.4, 4); seats('opd', hx - 2.4, hz + 2.6, 4); seats('opd', hx + 3.2, hz - 7.6, 4, '#B9A5E0'); for (const [x, z] of [[-9.6, 15.2], [9.6, 15.2]]) tree('opd', hx + x, hz + z, .9);
   // a clock on the back wall; it runs through the morning while grandma walks
-  const clock = P.group((o, add) => { add(new T.CylinderGeometry(2.1, 2.1, .25, 56).rotateX(Math.PI / 2), 'teal'); add(new T.CylinderGeometry(1.85, 1.85, .3, 56).rotateX(Math.PI / 2), '#FFFFFF', 0, 0, .02); }), hand = (L, w, c) => { const h = new T.Group(), m = P.mesh(new T.BoxGeometry(w, L, .08).translate(0, L / 2 - .1, 0), c); h.add(m); clock.add(h); return h; }, hM = hand(1.55, .12, '#12303A'), hH = hand(1.05, .18, '#C4490E'); hM.position.z = .22; hH.position.z = .26; clock.position.set(hx, 5.2, hz - 17.0);
+  const clock = P.group((o, add) => { add(new T.CylinderGeometry(2.1, 2.1, .25, 56).rotateX(Math.PI / 2), 'teal'); add(new T.CylinderGeometry(1.85, 1.85, .3, 56).rotateX(Math.PI / 2), '#FFFFFF', 0, 0, .02); }), hand = (L, w, c) => { const h = new T.Group(), m = P.mesh(new T.BoxGeometry(w, L, .08).translate(0, L / 2 - .1, 0), c); h.add(m); clock.add(h); return h; }, hM = hand(1.55, .12, '#12303A'), hH = hand(1.05, .18, '#C4490E'); hM.position.z = .22; hH.position.z = .26; clock.position.set(hx, 3.5, hz - 17.0); clock.scale.setScalar(.85);
   hooks.push(t => { clock.visible = (t < C.e) || t >= cE2; const h = t < C.b ? lerp(8, 11.5, ease(since(t, at.a0 + 1.6, 2.2))) : t < C.e ? lerp(8, 11.5, since(t, C.b, C.e - C.b)) : 8.2; hH.rotation.z = -h / 12 * Math.PI * 2; hM.rotation.z = -h * Math.PI * 2; return clock.visible ? h.toFixed(3) : ''; });
 
   const W = (i, dx = 0) => [hx + ST[i][0] + dx, F, hz + ST[i][1] + 1.3], face = 180, kidOf = keys => keys.map(([t, x, y, z, f]) => [t + .12, x + 1.25, y, z + .5, f]), walk = (keys, a, b) => { actor(person('granny', 2.2), keys, a, b); actor(person('kid', 2.1), kidOf(keys), a, b); };
