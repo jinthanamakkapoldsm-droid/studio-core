@@ -97,7 +97,7 @@ beats('s9', 50.2, 5, [['ก่อนเปิด ต้องผ่านกา�
 beats('s10', 55.2, TOTAL - 55.2, [['ทั้งหมดนี้ เพื่อให้คนหนึ่งคน', 'เดินเข้าประตูนี้ได้', .1, 3.3]],
   `<div id="next" style="position:absolute;left:120px;top:344px;width:840px;padding:30px 36px 34px;border-radius:30px;background:${C.teal};color:#fff;opacity:0">
 <div style="font-size:40px;font-weight:700;opacity:.85">EP02 →</div><div style="font-size:66px;font-weight:700;line-height:1.3">ใครตัดสินว่า<br>เมืองนี้ต้องมีโรงพยาบาล?</div></div>
-<div id="disc" style="position:absolute;left:120px;top:1200px;width:840px;text-align:center;font-size:28px;color:#fff;opacity:0;text-shadow:0 2px 8px rgba(0,0,0,.5)">โรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</div>`,
+<div id="disc" style="position:absolute;left:120px;top:1200px;width:840px;text-align:center;font-size:34px;font-weight:700;color:#fff;opacity:0"><span style="display:inline-block;background:#12303A;padding:10px 30px 14px;border-radius:40px">โรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</span></div>`,
   'tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},3.5);tl.to("#disc",{opacity:1,duration:.3},3.7);');
 
 fs.writeFileSync('index.html', `<!doctype html>
