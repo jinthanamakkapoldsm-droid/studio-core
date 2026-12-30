@@ -41,7 +41,7 @@ tl.fromTo(st, { t: 0 }, { t: ${TOTAL}, duration: ${TOTAL}, ease: "none", onUpdat
 ${extraCss}`,
     `<div id="badge">สร้างโรงพยาบาล · ${ep}</div>
 ${checklist ? `<div id="check">${checklist.items.map(([txt], i) => `<div class="ck" id="ck${i}"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${txt}</div>`).join('')}</div>` : ''}
-${caps.map(c => `<div class="cap" id="cap-${c.lid}">${c.text.replace('ใครๆ ก็', 'ใครๆ\u00A0ก็').split(' ').map(phrase).join('')}</div>`).join('\n')}
+${caps.map(c => `<div class="cap" id="cap-${c.lid}">${c.text.replace('ใครๆ ก็', 'ใครๆ\u00A0ก็').replace('โทร หนึ่ง หก หก เก้า', 'โทร\u00A01669').split(' ').map(phrase).join('')}</div>`).join('\n')}
 ${extraHtml}
 <div id="next"><small>${next.ep} →</small><b>${next.q}</b></div>
 <div id="disc"><span>${disclosure}</span></div>`,
