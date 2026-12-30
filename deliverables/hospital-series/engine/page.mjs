@@ -27,10 +27,10 @@ tl.fromTo(st, { t: 0 }, { t: ${TOTAL}, duration: ${TOTAL}, ease: "none", onUpdat
   // ---- badge, checklist, narration captions
   const tEnd = next.t;
   const caps = lines.map(([lid, text], i) => { const a = Math.max(0, at[lid] - .08), nx = lines[i + 1] ? at[lines[i + 1][0]] - .1 : tEnd; return { lid, text, a: T(a), b: T(Math.min(nx, end[lid] + 1.1, tEnd)) }; });
-  const phrase = p => `<span class="p${key.test(p) ? ' k' : ''}">${p}</span>`;
+  const phrase = p => `<span class="p${key.test(p) ? ' k' : ''}">${p.replace(/โรงพยาบาล|ลมสะอาด|ทางเดียวกับ|ของสกปรก|กระทรวงสาธารณสุข|การอนุมัติ|ผู้สูงอายุ|ใกล้บ้าน|ค่าใช้จ่าย/g, '<span class="nb">$&</span>')}</span>`;   // .nb: words that must not split across rows
   comp('captions', 0, TOTAL, `#badge{position:absolute;left:120px;top:232px;font-size:32px;font-weight:700;color:#fff;background:${C.teal};padding:6px 24px 9px;border-radius:30px}
 .cap{position:absolute;left:120px;top:${checklist ? 392 : 316}px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:56px;line-height:1.38;font-weight:700}
-.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:${C.teal}}
+.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:${C.teal}}.nb{white-space:nowrap}
 #check{position:absolute;left:120px;top:308px;width:840px;display:flex;gap:12px;opacity:0}
 .ck{flex:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:31px;background:#fff;font-size:30px;font-weight:700;white-space:nowrap;padding:0 14px 4px;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative}
 .dot{position:relative;width:32px;height:32px;border-radius:50%;border:4px solid #A9BCC2;flex:none;top:2px}
