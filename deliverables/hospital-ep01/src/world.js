@@ -23,8 +23,9 @@ const Lens = {
   fragmentShader: `uniform sampler2D tDiffuse;uniform float focus,band,amt,seed;uniform vec2 res;varying vec2 vUv;
   float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+seed)*43758.5453);}
   void main(){float d=clamp((abs(vUv.y-focus)-band)/.35,0.,1.);float r=d*d*amt;vec4 c=vec4(0.);float w=0.;
-  for(int i=-4;i<=4;i++)for(int j=-4;j<=4;j++){vec2 o=vec2(float(i),float(j))/4.;if(dot(o,o)>1.)continue;c+=texture2D(tDiffuse,vUv+o*r*vec2(1.,res.x/res.y)/res.x*6.);w+=1.;}
-  c/=w;vec2 q=vUv-.5;c.rgb*=1.-.12*dot(q*vec2(1.1,.8),q*vec2(1.1,.8))*2.;c.rgb+=(h(vUv*res)-.5)*.025;gl_FragColor=vec4(c.rgb,1.);}`,
+  if(r*6.<.35){c=texture2D(tDiffuse,vUv);w=1.;}else
+  for(int i=0;i<22;i++){float a=float(i)*2.39996;vec2 o=vec2(cos(a),sin(a))*sqrt((float(i)+.5)/22.);c+=texture2D(tDiffuse,vUv+o*r*vec2(1.,res.x/res.y)/res.x*6.);w+=1.;}
+  c/=w;vec2 q=vUv-.5;c.rgb*=1.-.12*dot(q*vec2(1.1,.8),q*vec2(1.1,.8))*2.;c.rgb+=(h(vUv*res)-.5)*.012;gl_FragColor=vec4(c.rgb,1.);}`,
 };
 
 // Ambient occlusion from the depth buffer: darkens corners and contact lines like a soft Cycles render
@@ -33,24 +34,24 @@ class AO extends Pass {
     this.m = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tC: { value: null }, tD: { value: null }, inv: { value: new T.Matrix4() }, pr: { value: new T.Matrix4() } },
       vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
       fragmentShader: `uniform sampler2D tC,tD;uniform mat4 inv,pr;varying vec2 vUv;
-      vec3 P(vec2 u){vec4 q=inv*vec4(vec3(u,texture2D(tD,u).x)*2.-1.,1.);return q.xyz/q.w;}
+      vec3 P(vec2 u){vec3 n=vec3(u,texture2D(tD,u).x)*2.-1.;float z=-pr[3][2]/(n.z+pr[2][2]);return vec3((n.xy+vec2(pr[2][0],pr[2][1]))*-z/vec2(pr[0][0],pr[1][1]),z);}
       void main(){vec4 c=texture2D(tC,vUv);float d=texture2D(tD,vUv).x;if(d>=.99999){gl_FragColor=c;return;}
       vec3 p=P(vUv);vec2 e=vec2(1./1080.,1./1920.);
       vec3 a=P(vUv+vec2(e.x,0.))-p,b=p-P(vUv-vec2(e.x,0.)),g=P(vUv+vec2(0.,e.y))-p,h=p-P(vUv-vec2(0.,e.y));
       vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(g.z)<abs(h.z)?g:h));
       float R=.9,o=0.;float r0=clamp(R*pr[1][1]/-p.z*.5,.004,.12);float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;
-      for(int i=0;i<20;i++){float f=(float(i)+.5)/20.;float t=j+float(i)*2.39996;vec2 u=vUv+vec2(cos(t)*1.7778,sin(t))*r0*sqrt(f);
+      for(int i=0;i<14;i++){float f=(float(i)+.5)/14.;float t=j+float(i)*2.39996;vec2 u=vUv+vec2(cos(t)*1.7778,sin(t))*r0*sqrt(f);
       vec3 v=P(u)-p;float l=length(v);o+=max(dot(n,v)/(l+.0001)-.12,0.)*smoothstep(R*1.6,0.,l);}
-      gl_FragColor=vec4(c.rgb*pow(clamp(1.-o/20.*2.6,0.,1.),1.25),c.a);}` });
+      gl_FragColor=vec4(c.rgb*pow(clamp(1.-o/14.*2.6,0.,1.),1.25),c.a);}` });
     this.q = new FullScreenQuad(this.m); }
   render(r, w, rd) { const u = this.m.uniforms; u.tC.value = rd.texture; u.tD.value = rd.depthTexture; u.inv.value.copy(this.cam.projectionMatrixInverse); u.pr.value.copy(this.cam.projectionMatrix);
     r.setRenderTarget(this.renderToScreen ? null : w); this.q.render(r); }
 }
 
 export function create(canvas) {
-  const r = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  const r = new T.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
   r.setPixelRatio(1); r.setSize(1080, 1920, false);
-  r.shadowMap.enabled = true; r.shadowMap.type = T.VSMShadowMap;
+  r.shadowMap.enabled = true; r.shadowMap.type = T.VSMShadowMap; r.shadowMap.autoUpdate = false; let shadowKey = '';
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .92;
   const scene = new T.Scene();
   const SKY = new T.Color('#A9DDF0').multiplyScalar(1.9), NIGHT = new T.Color('#16263A');
@@ -109,7 +110,7 @@ export function create(canvas) {
   // post
   const comp = new EffectComposer(r, new T.WebGLRenderTarget(1080, 1920, { type: T.HalfFloatType, samples: 4, depthTexture: new T.DepthTexture(1080, 1920, T.UnsignedIntType) })); comp.setPixelRatio(1); comp.setSize(1080, 1920);
   comp.addPass(new RenderPass(scene, cam)); comp.addPass(new AO(cam));
-  const bloom = new UnrealBloomPass(new T.Vector2(540, 960), .22, .4, 1.6); comp.addPass(bloom);
+  const bloom = new UnrealBloomPass(new T.Vector2(540, 960), .22, .4, 1.6); comp.addPass(bloom); bloom.setSize(540, 960);
   comp.addPass(new OutputPass());
   const lens = new ShaderPass(Lens); comp.addPass(lens);
 
@@ -155,9 +156,11 @@ export function create(canvas) {
       if (name.startsWith('city__win')) m.emissiveIntensity = .9 * (1 - night) + .05;
       if (name.includes('__light')) m.emissiveIntensity = (.6 + night * 1.4) * (1 - blackout);
     }
+    genLight.visible = night > 0;                                    // lights that are off cost nothing
     genLight.intensity = night * clamp((t - 26.3) / .3) * (14 + Math.sin(t * 40) * 1.5);
     // fire on floor 4, left of the smoke barrier
     const fire = clamp((t - 32.2) / .4) * (1 - clamp((t - 36.6) / .4));
+    fireLight.visible = fire > 0;
     fireLight.intensity = fire * (26 + 6 * Math.sin(t * 23) + 4 * Math.sin(t * 37.1));
     if (parts['fire__barrier']) parts['fire__barrier'].material.emissiveIntensity = 0;
     // access doors light one by one
@@ -175,6 +178,10 @@ export function create(canvas) {
     const c = camAt(t); cam.position.copy(c.pos); cam.lookAt(c.tgt);
     sun.target.position.set(0, 0, 0);
     lens.uniforms.seed.value = Math.floor(t * 30) % 97;
+    // the sun never moves, so the shadow map only needs redrawing when something in the scene did
+    let key = ''; for (const m of Object.values(parts)) key += m.visible ? m.position.y.toFixed(4) + m.scale.y.toFixed(4) : '-';
+    for (const p of people) key += p.o.visible ? p.o.position.toArray().map(v => v.toFixed(4)).join() + p.o.rotation.y.toFixed(3) : '-';
+    if (key !== shadowKey) { shadowKey = key; r.shadowMap.needsUpdate = true; }
     comp.render();
     // screen positions for the HTML labels
     const out = {};

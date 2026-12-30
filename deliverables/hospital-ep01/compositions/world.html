@@ -29,8 +29,10 @@ const LABELS = [["sign","sign",1.4,6.8,530],["clean","clean",12.2,17.3,226],["di
 const labs = LABELS.map(l => [document.querySelector("#lab-" + l[0]), ...l.slice(1)]);
 const bar = document.querySelector("#bar"), pn = document.querySelector("#phname"), phs = PH.map((_, i) => document.querySelector("#ph" + i));
 const clamp = x => Math.min(Math.max(x, 0), 1);
+let last = -1;
 const draw = () => {
-  const t = st.t, v = view.draw(t);
+  if (st.t === last) return;   // same frame asked for twice: the canvas already holds it
+  const t = last = st.t, v = view.draw(t);
   for (const [el, a, t0, t1, w] of labs) {
     const p = v.anchors[a], o = clamp((t - t0) / .25) * (1 - clamp((t - t1) / .2));
     el.style.opacity = p[2] ? o : 0;

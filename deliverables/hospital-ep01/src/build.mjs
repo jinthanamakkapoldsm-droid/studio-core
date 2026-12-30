@@ -7,6 +7,8 @@ let ff = '';
 for (const w of [400, 700]) for (const [s, r] of [['thai', 'U+0E01-0E5B,U+200C-200D,U+25CC'], ['latin', 'U+0000-00FF,U+2000-206F']])
   ff += `@font-face{font-family:'Kanit';font-weight:${w};src:url('assets/fonts/kanit-${s}-${w}-normal.woff2') format('woff2');unicode-range:${r};}\n`;
 const base = ff + `#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:${C.ink}}\n`;
+// 3D comes from assets/world.mp4 + anchors.js (src/render_world.cjs) when they exist; --live draws it in the page instead (slow to render, handy while changing the scene)
+const BAKED = !process.argv.includes('--live') && fs.existsSync('assets/world.mp4') && fs.existsSync('assets/anchors.js');
 const comps = [];
 function comp(id, start, dur, css, html, js, pre = '') {
   comps.push([id, start, dur]);
@@ -41,18 +43,20 @@ comp('world', 0, TOTAL, `canvas{position:absolute;left:0;top:0;width:1080px;heig
 .ph{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.75);position:relative}
 .ph i{position:absolute;inset:0;border-radius:6px;background:${C.teal2};transform-origin:left;transform:scaleX(0)}
 #phname{position:absolute;right:120px;top:246px;font-size:30px;font-weight:700;color:${C.ink};background:#fff;padding:6px 22px 8px;border-radius:30px;opacity:0}`,
-  `<canvas id="gl" width="1080" height="1920"></canvas>
+  `${BAKED ? '' : '<canvas id="gl" width="1080" height="1920"></canvas>'}
 <div id="labs" data-layout-ignore>${LABELS.map(([id, , txt, , , c]) => `<div class="lab" id="lab-${id}" style="--c:${c || C.teal2}">${txt}</div>`).join('')}</div>
 <div id="badge">สร้างโรงพยาบาล · EP01</div>
 <div id="bar">${PHASES.map((_, i) => `<div class="ph"><i id="ph${i}"></i></div>`).join('')}</div>
 <div id="phname"></div>`,
-  `const view = World.create(document.querySelector("#gl")), st = { t: 0 };
+  `const view = ${BAKED ? '{ draw: t => ({ anchors: ANCHORS[Math.min(Math.round(t * 30), ANCHORS.length - 1)] }) }' : 'World.create(document.querySelector("#gl"))'}, st = { t: 0 };
 const LABELS = ${JSON.stringify(LABELS.map(([id, a, txt, t0, t1]) => [id, a, t0, t1, Math.round([...txt].filter(c => !/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/.test(c)).length * 19 + 74)]))}, PH = ${JSON.stringify(PHASES)};
 const labs = LABELS.map(l => [document.querySelector("#lab-" + l[0]), ...l.slice(1)]);
 const bar = document.querySelector("#bar"), pn = document.querySelector("#phname"), phs = PH.map((_, i) => document.querySelector("#ph" + i));
 const clamp = x => Math.min(Math.max(x, 0), 1);
+let last = -1;
 const draw = () => {
-  const t = st.t, v = view.draw(t);
+  if (st.t === last) return;   // same frame asked for twice: the canvas already holds it
+  const t = last = st.t, v = view.draw(t);
   for (const [el, a, t0, t1, w] of labs) {
     const p = v.anchors[a], o = clamp((t - t0) / .25) * (1 - clamp((t - t1) / .2));
     el.style.opacity = p[2] ? o : 0;
@@ -65,7 +69,7 @@ const draw = () => {
   pn.textContent = (cur + 1) + "/" + PH.length + "  " + PH[cur][0];
 };
 tl.fromTo(st, { t: 0 }, { t: ${TOTAL}, duration: ${TOTAL}, ease: "none", onUpdate: draw }, 0);
-draw();`, '<script src="assets/world.min.js"></script>\n');
+draw();`, `<script src="assets/${BAKED ? 'anchors' : 'world.min'}.js"></script>\n`);
 
 // ---- headline cards: small line + big line, one card per beat
 const CARD = `.card{position:absolute;left:120px;top:344px;width:840px;padding:26px 36px 30px;border-radius:30px;background:${C.card};box-shadow:0 10px 30px rgba(0,0,0,.12)}
@@ -93,7 +97,7 @@ beats('s9', 50.2, 5, [['ก่อนเปิด ต้องผ่านกา�
 beats('s10', 55.2, TOTAL - 55.2, [['ทั้งหมดนี้ เพื่อให้คนหนึ่งคน', 'เดินเข้าประตูนี้ได้', .1, 3.3]],
   `<div id="next" style="position:absolute;left:120px;top:344px;width:840px;padding:30px 36px 34px;border-radius:30px;background:${C.teal};color:#fff;opacity:0">
 <div style="font-size:40px;font-weight:700;opacity:.85">EP02 →</div><div style="font-size:66px;font-weight:700;line-height:1.3">ใครตัดสินว่า<br>เมืองนี้ต้องมีโรงพยาบาล?</div></div>
-<div id="disc" style="position:absolute;left:120px;top:1200px;width:840px;text-align:center;font-size:28px;color:#fff;opacity:0;text-shadow:0 2px 8px rgba(0,0,0,.5)">โรงพยาบาลสมมติ · ภาพ 3D สร้างด้วยคอมพิวเตอร์</div>`,
+<div id="disc" style="position:absolute;left:120px;top:1200px;width:840px;text-align:center;font-size:28px;color:#fff;opacity:0;text-shadow:0 2px 8px rgba(0,0,0,.5)">โรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</div>`,
   'tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},3.5);tl.to("#disc",{opacity:1,duration:.3},3.7);');
 
 fs.writeFileSync('index.html', `<!doctype html>
@@ -102,7 +106,7 @@ fs.writeFileSync('index.html', `<!doctype html>
 <script src="assets/gsap.min.js"></script>
 <style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#CFE7EE}</style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920">
-${comps.map(([id, s, d]) => `<div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${s}" data-duration="${+d.toFixed(3)}" data-track-index="${id === 'world' ? 0 : 1}" data-track-kind="graphics" data-width="1080" data-height="1920"></div>`).join('\n')}
+${BAKED ? `<video id="bg" class="clip" src="assets/world.mp4" muted playsinline data-start="0" data-duration="${TOTAL}" data-track-index="2" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></video>\n` : ''}${comps.map(([id, s, d]) => `<div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${s}" data-duration="${+d.toFixed(3)}" data-track-index="${id === 'world' ? 0 : 1}" data-track-kind="graphics" data-width="1080" data-height="1920"></div>`).join('\n')}
 ${fs.existsSync('assets/mix.wav') ? `<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="${TOTAL}" data-track-index="3"></audio>` : ''}
 </div>
 <script>window.__timelines = window.__timelines || {}; window.__timelines["main"] = gsap.timeline({ paused: true });</script>
