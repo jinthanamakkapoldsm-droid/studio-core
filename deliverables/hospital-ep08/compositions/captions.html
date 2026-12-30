@@ -1,0 +1,86 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
+#badge{position:absolute;left:120px;top:232px;font-size:32px;font-weight:700;color:#fff;background:#1C8C93;padding:6px 24px 9px;border-radius:30px}
+.cap{position:absolute;left:120px;top:392px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:56px;line-height:1.38;font-weight:700}
+.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:#1C8C93}.nb{white-space:nowrap}
+#check{position:absolute;left:120px;top:308px;width:840px;display:flex;gap:12px;opacity:0}
+.ck{flex:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:31px;background:#fff;font-size:30px;font-weight:700;white-space:nowrap;padding:0 14px 4px;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative}
+.dot{position:relative;width:32px;height:32px;border-radius:50%;border:4px solid #A9BCC2;flex:none;top:2px}
+.dot i{position:absolute;inset:-4px;border-radius:50%;background:#22804A;transform:scale(0)}.dot svg{position:absolute;inset:-4px;width:32px;height:32px;opacity:0}
+#next{position:absolute;left:120px;top:316px;width:840px;padding:28px 36px 36px;border-radius:30px;background:#1C8C93;color:#fff;opacity:0}
+#next small{display:block;font-size:42px;font-weight:700}#next b{display:block;font-size:68px;line-height:1.3}
+#disc{position:absolute;left:120px;top:1290px;width:840px;text-align:center;font-size:32px;font-weight:700;color:#fff;opacity:0}#disc span{display:inline-block;background:#12303A;padding:10px 28px 14px;border-radius:30px}
+.note{position:absolute;left:506px;top:236px;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:28px;font-weight:700;padding:6px 18px 10px;border-radius:30px;white-space:nowrap}#disc{top:1590px}
+.tel{position:absolute;left:290px;top:236px;width:500px;opacity:0;text-align:center;background:#C4490E;color:#fff;border-radius:44px;padding:18px 0 26px;box-shadow:0 12px 30px rgba(0,0,0,.25)}.tel p{margin:0;font-size:38px;font-weight:700;line-height:1.2}.tel b{display:block;font-size:150px;line-height:1.05;letter-spacing:6px}</style>
+<div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+<div id="badge">สร้างโรงพยาบาล · EP08</div>
+<div id="check"><div class="ck" id="ck0"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 ทันที</div><div class="ck" id="ck1"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>2 10 นาที</div><div class="ck" id="ck2"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>3 20–30 นาที</div><div class="ck" id="ck3"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>4–5 ไม่เร่งเท่า</div></div>
+<div class="cap" id="cap-a0"><span class="p">ที่ห้องฉุกเฉิน</span><span class="p">คนมาก่อน</span><span class="p">อาจไม่ได้ตรวจก่อน</span></div>
+<div class="cap" id="cap-a1"><span class="p">เพราะที่นี่</span><span class="p">ไม่ได้เรียงตามคิว</span><span class="p">แต่เรียงตามอาการ</span></div>
+<div class="cap" id="cap-a2"><span class="p">สมมติว่าเช้านี้</span><span class="p">มีห้าคนมาถึงพร้อมกัน</span></div>
+<div class="cap" id="cap-a3"><span class="p">พยาบาลต้องคัดแยกให้ได้</span><span class="p">ภายในสี่นาที</span></div>
+<div class="cap" id="cap-b0"><span class="p">ระดับหนึ่ง</span><span class="p">หมดสติ</span><span class="p">ไม่หายใจ</span></div>
+<div class="cap" id="cap-b1"><span class="p">คนนี้ต้องพบหมอทันที</span></div>
+<div class="cap" id="cap-b2"><span class="p">ระดับสอง</span><span class="p">พูดไม่ชัด</span><span class="p">แขนขาอ่อนแรง</span></div>
+<div class="cap" id="cap-b3"><span class="p">ต้องพบหมอ</span><span class="p">ภายในสิบนาที</span></div>
+<div class="cap" id="cap-b4"><span class="p">ระดับสาม</span><span class="p">ปวดท้องเฉียบพลัน</span><span class="p">หรือกระดูกหัก</span></div>
+<div class="cap" id="cap-b5"><span class="p">ต้องพบหมอ</span><span class="p">ภายในยี่สิบถึงสามสิบนาที</span></div>
+<div class="cap" id="cap-c0"><span class="p">ระดับสี่</span><span class="p">ข้อเท้าแพลง</span><span class="p">หรือแผลถลอก</span></div>
+<div class="cap" id="cap-c1"><span class="p">ระดับห้า</span><span class="p">มารับยาต่อ</span><span class="p">หรือมาทำแผลตามนัด</span></div>
+<div class="cap" id="cap-c2"><span class="p">สองระดับนี้ไม่เร่งด่วนเท่า</span><span class="p">และอาจไปคลินิกนอกเวลาแทนได้</span></div>
+<div class="cap" id="cap-d0"><span class="p">แล้วถ้ายายข้อเท้าแพลง</span><span class="p">มาถึงก่อน</span></div>
+<div class="cap" id="cap-d1"><span class="p">แต่มีคนหมดสติ</span><span class="p">ถูกเข็นเข้ามาทีหลัง</span></div>
+<div class="cap" id="cap-d2"><span class="p">คนหมดสติต้องได้เข้าก่อน</span><span class="p">ยายจึงต้องรอ</span></div>
+<div class="cap" id="cap-d3"><span class="p">ไม่ใช่เพราะยายไม่สำคัญ</span><span class="p">แต่เพราะอีกคนรอไม่ได้</span></div>
+<div class="cap" id="cap-d4"><span class="p">แต่ถ้าระหว่างรอ</span><span class="p">อาการแย่ลง</span><span class="p">ให้รีบบอกพยาบาลทันที</span></div>
+<div class="cap" id="cap-e0"><span class="p">ห้องฉุกเฉิน</span><span class="p k">จึงต้องมีจุดคัดแยก</span><span class="p">อยู่ตรงทางเข้า</span></div>
+<div class="cap" id="cap-e1"><span class="p">และแยกพื้นที่คนอาการหนัก</span><span class="p">ออกจากคนที่รอได้</span></div>
+<div class="cap" id="cap-e2"><span class="p">ถ้าเจอคนหมดสติ</span><span class="p">หรือหายใจไม่ออก</span><span class="p">โทร</span><span class="p">หนึ่ง</span><span class="p">หก</span><span class="p">หก</span><span class="p">เก้า</span></div>
+<div class="cap" id="cap-f0"><span class="p">แต่วันที่ยายแค่มาตามนัด</span><span class="p">ก็ไม่ต้องเข้าห้องฉุกเฉิน</span></div>
+<div class="cap" id="cap-f1"><span class="p">แล้ววันนั้น</span><span class="p">ยายต้องเดินกี่จุด</span><span class="p">ถึงจะได้กลับบ้าน</span></div>
+<div class="note" id="n0"><span>เกณฑ์กระทรวงสาธารณสุข ธ.ค. 2569</span></div>
+<div class="tel" id="tel"><p>ฉุกเฉิน โทร</p><b>1669</b></div>
+<div id="next"><small>EP09 →</small><b>คนไข้ทั่วไป<br>ต้องเดินกี่จุด?</b></div>
+<div id="disc"><span>ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cap-a0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},0.42);tl.to("#cap-a0",{opacity:0,duration:.12},4.38);
+tl.fromTo("#cap-a1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},4.52);tl.to("#cap-a1",{opacity:0,duration:.12},9.07);
+tl.fromTo("#cap-a2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},9.23);tl.to("#cap-a2",{opacity:0,duration:.12},12.66);
+tl.fromTo("#cap-a3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},12.8);tl.to("#cap-a3",{opacity:0,duration:.12},16.46);
+tl.fromTo("#cap-b0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},17);tl.to("#cap-b0",{opacity:0,duration:.12},20.24);
+tl.fromTo("#cap-b1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},20.38);tl.to("#cap-b1",{opacity:0,duration:.12},22.55);
+tl.fromTo("#cap-b2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},22.69);tl.to("#cap-b2",{opacity:0,duration:.12},26.62);
+tl.fromTo("#cap-b3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},26.76);tl.to("#cap-b3",{opacity:0,duration:.12},29.43);
+tl.fromTo("#cap-b4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},29.57);tl.to("#cap-b4",{opacity:0,duration:.12},33.17);
+tl.fromTo("#cap-b5",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},33.31);tl.to("#cap-b5",{opacity:0,duration:.12},36.73);
+tl.fromTo("#cap-c0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},37.27);tl.to("#cap-c0",{opacity:0,duration:.12},40.71);
+tl.fromTo("#cap-c1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},40.85);tl.to("#cap-c1",{opacity:0,duration:.12},44.71);
+tl.fromTo("#cap-c2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},44.85);tl.to("#cap-c2",{opacity:0,duration:.12},49.89);
+tl.fromTo("#cap-d0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},50.63);tl.to("#cap-d0",{opacity:0,duration:.12},53.11);
+tl.fromTo("#cap-d1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},53.25);tl.to("#cap-d1",{opacity:0,duration:.12},56.26);
+tl.fromTo("#cap-d2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},56.4);tl.to("#cap-d2",{opacity:0,duration:.12},60.83);
+tl.fromTo("#cap-d3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},61.09);tl.to("#cap-d3",{opacity:0,duration:.12},64.81);
+tl.fromTo("#cap-d4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},64.95);tl.to("#cap-d4",{opacity:0,duration:.12},69.81);
+tl.fromTo("#cap-e0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},70.45);tl.to("#cap-e0",{opacity:0,duration:.12},74.91);
+tl.fromTo("#cap-e1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},75.05);tl.to("#cap-e1",{opacity:0,duration:.12},79.12);
+tl.fromTo("#cap-e2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},79.58);tl.to("#cap-e2",{opacity:0,duration:.12},85.96);
+tl.fromTo("#cap-f0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},87.1);tl.to("#cap-f0",{opacity:0,duration:.12},90.94);
+tl.fromTo("#cap-f1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},91.08);tl.to("#cap-f1",{opacity:0,duration:.12},94.95);
+tl.fromTo("#check",{y:-20,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},16.98);tl.to("#check",{opacity:0,duration:.25},50.26);
+tl.to("#ck0 i",{scale:1,duration:.3,ease:"back.out(2)"},22.05);tl.to("#ck0 svg",{opacity:1,duration:.15},22.15);tl.fromTo("#ck0",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},22.05);
+tl.to("#ck1 i",{scale:1,duration:.3,ease:"back.out(2)"},28.93);tl.to("#ck1 svg",{opacity:1,duration:.15},29.03);tl.fromTo("#ck1",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},28.93);
+tl.to("#ck2 i",{scale:1,duration:.3,ease:"back.out(2)"},36.15);tl.to("#ck2 svg",{opacity:1,duration:.15},36.25);tl.fromTo("#ck2",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},36.15);
+tl.to("#ck3 i",{scale:1,duration:.3,ease:"back.out(2)"},49.31);tl.to("#ck3 svg",{opacity:1,duration:.15},49.41);tl.fromTo("#ck3",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},49.31);
+tl.fromTo("#n0",{y:18,opacity:0},{y:0,opacity:1,duration:.3},12.98);tl.to("#n0",{opacity:0,duration:.2},50.16);
+tl.fromTo("#tel",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(1.6)"},82.56);tl.to("#tel",{opacity:0,duration:.25},86.73);
+tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},95.07);tl.to("#disc",{opacity:1,duration:.3},95.27);
+window.__timelines["captions"] = tl;
+</script>
+</template>

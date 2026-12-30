@@ -1,0 +1,24 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
+.lab{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-size:36px;font-weight:700;padding:8px 24px 11px;border-radius:40px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.lab::before{content:'';display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:12px;background:var(--c);vertical-align:2px}
+.lab::after{content:'';position:absolute;left:50%;bottom:-26px;width:4px;height:26px;margin-left:-2px;background:#fff}</style>
+<div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+<div data-layout-ignore><div class="lab" id="lab0" style="--c:#E0A400">มาก่อน</div><div class="lab" id="lab1" style="--c:#D9574A">มาทีหลัง</div><div class="lab" id="lab2" style="--c:#C4490E">ได้เข้าก่อน</div><div class="lab" id="lab3" style="--c:#C97A2B">มาพร้อมกัน 5 คน</div><div class="lab" id="lab4" style="--c:#24949B">คัดแยกใน 4 นาที</div><div class="lab" id="lab5" style="--c:#C4490E">หมดสติ ไม่หายใจ</div><div class="lab" id="lab6" style="--c:#C4490E">พบหมอทันที</div><div class="lab" id="lab7" style="--c:#D9673A">พูดไม่ชัด แขนขาอ่อนแรง</div><div class="lab" id="lab8" style="--c:#D9673A">ใน 10 นาที</div><div class="lab" id="lab9" style="--c:#C97A2B">ปวดท้อง กระดูกหัก</div><div class="lab" id="lab10" style="--c:#C97A2B">ใน 20–30 นาที</div><div class="lab" id="lab11" style="--c:#E0A400">ข้อเท้าแพลง</div><div class="lab" id="lab12" style="--c:#3FA35B">รับยา ทำแผล</div><div class="lab" id="lab13" style="--c:#24949B">คลินิกนอกเวลา</div><div class="lab" id="lab14" style="--c:#E0A400">ยายมาก่อน</div><div class="lab" id="lab15" style="--c:#C4490E">หมดสติ</div><div class="lab" id="lab16" style="--c:#E0A400">ยายรอ</div><div class="lab" id="lab17" style="--c:#24949B">บอกพยาบาลทันที</div><div class="lab" id="lab18" style="--c:#C4490E">จุดคัดแยก</div><div class="lab" id="lab19" style="--c:#D9574A">อาการหนัก</div><div class="lab" id="lab20" style="--c:#24949B">รอได้</div><div class="lab" id="lab21" style="--c:#E0A400">มาตามนัด</div><div class="lab" id="lab22" style="--c:#C97A2B">เดินกี่จุด?</div></div>
+</div>
+<script src="assets/anchors.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+const L = [{"i":0,"a":"first","t0":1.5,"t1":4.5,"w":178},{"i":1,"a":"last","t0":2.5,"t1":5,"w":198},{"i":2,"a":"over","t0":7.2,"t1":9.21,"w":238},{"i":3,"a":"five","t0":10.61,"t1":12.78,"w":338},{"i":4,"a":"tri","t0":13.78,"t1":16.63,"w":338},{"i":5,"a":"s0","t0":18.08,"t1":20.36,"w":338},{"i":6,"a":"s0","t0":20.76,"t1":22.67,"w":238},{"i":7,"a":"s1","t0":23.77,"t1":26.74,"w":438},{"i":8,"a":"s1","t0":27.54,"t1":29.55,"w":258},{"i":9,"a":"s2","t0":30.65,"t1":33.29,"w":358},{"i":10,"a":"s2","t0":34.19,"t1":36.9,"w":318},{"i":11,"a":"s3","t0":38.25,"t1":40.41,"w":258},{"i":12,"a":"s4","t0":42.03,"t1":44.41,"w":278},{"i":13,"a":"clinic","t0":47.03,"t1":50.26,"w":298},{"i":14,"a":"came","t0":51.41,"t1":53.43,"w":238},{"i":15,"a":"came","t0":55.23,"t1":56.78,"w":178},{"i":16,"a":"wait","t0":59.38,"t1":64.31,"w":178},{"i":17,"a":"nur","t0":67.33,"t1":70.08,"w":318},{"i":18,"a":"point","t0":71.83,"t1":75.33,"w":218},{"i":19,"a":"zoneA","t0":76.03,"t1":79.56,"w":238},{"i":20,"a":"zoneB","t0":77.43,"t1":79.56,"w":158},{"i":21,"a":"appt","t0":88.18,"t1":91.06,"w":218},{"i":22,"a":"appt","t0":92.16,"t1":94.97,"w":218}], els = L.map(l => document.querySelector("#lab" + l.i)), st = { t: 0 }, clamp = x => Math.min(Math.max(x, 0), 1);
+const draw = () => { const t = st.t, A = ANCHORS[Math.min(Math.round(t * 30), ANCHORS.length - 1)];
+  L.forEach((l, i) => { const p = A[l.a], o = clamp((t - l.t0) / .25) * (1 - clamp((t - l.t1) / .2)); els[i].style.opacity = p[2] ? o : 0;
+    els[i].style.transform = "translate(" + Math.min(Math.max(p[0] - l.w / 2, 60), 1020 - l.w).toFixed(1) + "px," + Math.max(p[1] - 100 - (1 - o) * 20, 690).toFixed(1) + "px)"; }); };
+tl.fromTo(st, { t: 0 }, { t: 99.2, duration: 99.2, ease: "none", onUpdate: draw }, 0); draw();
+window.__timelines["labels"] = tl;
+</script>
+</template>
