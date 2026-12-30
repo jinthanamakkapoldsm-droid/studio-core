@@ -42,7 +42,7 @@ def fx(n, t, *a):
     elif n == 'down': u = U(.8); add(F, np.sin(2 * np.pi * (380 * u - 215 * u * u)) * (1 - u / .8), t, .28)
     elif n == 'chime':
         for i, m in enumerate((72, 76, 79)): add(F, pluck(m, 1.1), t + i * .1, .18)
-    elif n == 'fire': x = nz(a[0], 200, 1600) * .5 + nz(a[0], 1500, 6000) * (rng.random(int(a[0] * sr)) > .9985) * 25; add(F, edge(x, .5, .5), t, .16)
+    elif n == 'fire': x = nz(a[0], 200, 1600) * .5 + nz(a[0], 1500, 6000) * np.convolve(rng.random(int(a[0] * sr)) > .9996, np.exp(-np.arange(200) / 40), 'full')[:int(a[0] * sr)] * 2; add(F, edge(x, .5, .5), t, .07)
     elif n == 'alarm':
         for i in range(int(a[0] / .45)): u = U(.3); add(F, edge(np.sin(2 * np.pi * (880 if i % 2 else 660) * u), .01, .05), t + i * .45, .06)
     elif n == 'roll': add(F, edge(nz(a[0], 120, 900), .3, .4), t, .16)
@@ -60,8 +60,19 @@ for c in J['fx']: fx(*c)
 for c in J['chapters'][1:]: fx('whoosh', c)
 for lid, t in J['at'].items():
     y, r = sf.read(f'{sys.argv[1]}/{lid}.wav'); assert r == sr; i = int((t - .05) * sr); y = y[:N - i]; W[i:i + len(y)] += y
-e = (np.convolve(np.abs(W)[::480] > .01, np.ones(26), 'same') > 0).astype(float); e = np.convolve(e, np.ones(16) / 16, 'same'); duck = np.interp(np.arange(N), np.arange(len(e)) * 480, e)[:, None]
+e = np.zeros(N // 480 + 1)                                        # 1 while a line is being spoken, pauses inside it included
+for k, t in J['at'].items(): e[int(max(0, t - .2) * 100):int((J['end'][k] + .15) * 100)] = 1
+e = np.convolve(np.pad(e, 6, 'edge'), np.ones(13) / 13, 'valid'); duck = np.interp(np.arange(N), np.arange(len(e)) * 480, e)[:, None]
 fade = (np.clip(tt / .5, 0, 1) * np.clip((J['total'] - tt) / 1.5, 0, 1))[:, None]
 bed = (M * .62 * (1 - .5 * duck) + F * .62 * (1 - .45 * duck)) * fade
+# While somebody speaks, music + effects may never come closer than FLOOR dB to the voice, whatever the effect. Peaks (crackle, thuds) are held down too.
+FLOOR = 14; rms = lambda x: np.sqrt((x ** 2).mean()); vr = rms(W[np.abs(W) > .01]); H = 480
+def report(b): return {k: round(20 * np.log10(vr / rms(b[int(t * sr):int(J['end'][k] * sr)])), 1) for k, t in J['at'].items()}
+before = report(bed); mono = np.abs(bed).max(1); n = len(mono) // H; lv = np.sqrt((mono[:n * H].reshape(n, H) ** 2).mean(1)); pk = mono[:n * H].reshape(n, H).max(1)
+lv = np.sqrt(np.convolve(lv ** 2, np.ones(20) / 20, 'same')); lim = vr * 10 ** (-FLOOR / 20)
+g = np.minimum(1, np.minimum(lim / (lv + 1e-9), lim * 4 / (pk + 1e-9))); d10 = duck[:n * H:H, 0]; g = 1 - (1 - g) * np.clip(d10, 0, 1)
+free = np.minimum(1, np.minimum(vr * .7 / (lv + 1e-9), vr * 2.5 / (pk + 1e-9))); g = np.minimum(g, free)                    # between lines: effects stay below the voice as well
+g = np.array([g[max(0, i - 6):i + 7].min() for i in range(n)]); g = np.convolve(np.pad(g, 6, 'edge'), np.ones(13) / 13, 'valid')
+bed *= np.interp(np.arange(N), np.arange(n) * H + H / 2, g)[:, None]; after = report(bed)
 x = bed + W[:, None]; x *= .8 / np.abs(x).max(); sf.write(sys.argv[2], x, sr)
-v = W[np.abs(W) > .01]; q = bed[(duck > .9)[:, 0]]; print('voice over bed', round(20 * np.log10(np.sqrt((v ** 2).mean()) / np.sqrt((q ** 2).mean())), 1), 'dB; length', round(N / sr, 2))
+print('voice over bed per line, dB (before -> after)'); print('  '.join(f'{k} {before[k]}->{after[k]}' for k in after)); assert min(after.values()) >= FLOOR - 1.5, 'a line is too close to the bed'

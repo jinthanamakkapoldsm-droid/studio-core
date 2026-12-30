@@ -63,7 +63,7 @@ ${fs.existsSync('assets/mix.wav') ? `<audio id="mix" src="assets/mix.wav" data-s
 </body></html>
 `);
   const ticks = checklist ? checklist.items.map(([, t]) => ['tick', t]) : [];
-  fs.writeFileSync('src/cues.json', JSON.stringify({ total: TOTAL, at, chapters: Object.values(chapter), fx: [...cues.fx, ...ticks, ...L.map(l => ['pop', l.t0]), ['end', next.t]].map(([n, t, ...r]) => [n, T(t), ...r]), quiet: (cues.quiet || []).map(q => q.map(T)) }));
+  fs.writeFileSync('src/cues.json', JSON.stringify({ total: TOTAL, at, end, chapters: Object.values(chapter), fx: [...cues.fx, ...ticks, ...L.map(l => ['pop', l.t0]), ['end', next.t]].map(([n, t, ...r]) => [n, T(t), ...r]), quiet: (cues.quiet || []).map(q => q.map(T)) }));
   // a plain subtitle file for platforms and for anyone who wants to restyle the captions
   const ts = s => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).replace('.', ',');
   fs.writeFileSync(`${id}.th.srt`, caps.map((c, i) => `${i + 1}\n${ts(c.a)} --> ${ts(c.b)}\n${c.text}\n`).join('\n'));

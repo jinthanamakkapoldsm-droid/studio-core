@@ -19,7 +19,7 @@
 | ดูภาพนิ่ง | `node ../hospital-series/engine/stills.cjs <โฟลเดอร์> e2+2` |
 | วิดีโอ 3D | `node ../hospital-series/engine/render_world.cjs <เฟรม> 0 2` กับ `... 1 2` พร้อมกัน แล้ว `python3 ../hospital-series/engine/pack_world.py <เฟรม>` |
 | หน้าและคิวเสียง | `node src/build.mjs` |
-| เสียงรวม | `python ../hospital-series/engine/audio.py <เสียงรายบรรทัด> raw.wav` แล้ว loudnorm สองรอบที่ -14 LUFS, -1.5 dBTP ลง `assets/mix.wav` แล้วรัน `build.mjs` อีกครั้ง |
+| เสียงรวม | `python ../hospital-series/engine/audio.py <เสียงรายบรรทัด> raw.wav` แล้ว `sh ../hospital-series/engine/master.sh raw.wav` ได้ `assets/mix.wav` แล้วรัน `build.mjs` อีกครั้ง ถ้าแก้แค่เสียง ใส่ชื่อ mp4 ต่อท้าย `master.sh` ภาพไม่ต้อง render ใหม่ |
 | ตรวจและ render | `hyperframes check --json` แล้ว `hyperframes render --crf 21 --max-bitrate 4M` |
 
 `assets/world.mp4`, `anchors.js`, `world.min.js` และ `mix.wav` ไม่ได้อยู่ใน git เพราะไฟล์ใหญ่ ทำใหม่ได้จากขั้นตอนข้างบน
