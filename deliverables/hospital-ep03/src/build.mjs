@@ -14,7 +14,7 @@ buildEpisode({
     ['build', 'ตึก เกินครึ่ง', at.d1 + 1.7, end.d1 + 1.0], ['air', 'ลมสะอาด', at.d3 + .4, end.d3 + .5], ['gen', 'ไฟสำรอง', at.d3 + 1.4, end.d3 + .5, GOLD], ['barrier', 'ผนังกันไฟ', at.d3 + 2.4, end.d3 + .5, EQ],
     ['tools', 'เครื่องมือ เกือบ 2 ส่วน', at.e1 + 1.6, end.e1 + 1.0, EQ], ['rest', 'ค่าใช้จ่ายอื่น', at.e2 + .7, C.f - .3, '#8896A0'], ['lo', 'ราว 6 ล้าน', at.f1 + 3.0, end.f2 + .3, GOLD], ['hi', 'เกือบ 11 ล้าน', at.f1 + 4.7, end.f2 + .3, GOLD],
     ['tower2', '150 เตียง (สมมติ)', at.g0 + 1.0, at.g1 + .1], ['money', '900–1,600 ล้านบาท', at.g1 + 2.0, at.g2 + .3, GOLD], ['door', 'ยังไม่มีคนไข้', at.g2 + 1.6, end.g2 + .5, EQ]],
-  extraCss: `.note{position:absolute;left:120px;top:1300px;width:840px;text-align:center;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:32px;font-weight:700;padding:8px 26px 12px;border-radius:30px;white-space:nowrap}`,
+  extraCss: `.note{position:absolute;left:506px;top:236px;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:28px;font-weight:700;padding:6px 18px 10px;border-radius:30px;white-space:nowrap}#disc{top:1400px}`,
   extraHtml: notes.map(([i, t]) => `<div class="note" id="${i}"><span>${t}</span></div>`).join('\n'),
   extraJs: notes.map(([i, , a, b]) => `tl.fromTo("#${i}",{y:18,opacity:0},{y:0,opacity:1,duration:.3},${T(a)});tl.to("#${i}",{opacity:0,duration:.2},${T(b)});`).join('\n'),
   next: { ep: 'EP04', q: 'เงินก้อนนี้<br>จะได้คืนจากไหน?', t: end.g3 + .5 }, disclosure: 'ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI',
