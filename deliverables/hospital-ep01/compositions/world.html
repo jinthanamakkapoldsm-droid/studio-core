@@ -15,16 +15,16 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .ph i{position:absolute;inset:0;border-radius:6px;background:#2BA3A8;transform-origin:left;transform:scaleX(0)}
 #phname{position:absolute;right:120px;top:246px;font-size:30px;font-weight:700;color:#12303A;background:#fff;padding:6px 22px 8px;border-radius:30px;opacity:0}</style>
 <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
-<canvas id="gl" width="1080" height="1920"></canvas>
+
 <div id="labs" data-layout-ignore><div class="lab" id="lab-sign" style="--c:#2BA3A8">ที่ดินแปลงนี้ จะสร้างโรงพยาบาล</div><div class="lab" id="lab-clean" style="--c:#3B8FE0">ทางสะอาด</div><div class="lab" id="lab-dirty" style="--c:#FF8A3D">ทางสกปรก</div><div class="lab" id="lab-or" style="--c:#2BA3A8">ห้องผ่าตัด</div><div class="lab" id="lab-hepa" style="--c:#3BA6D8">ลมผ่านตัวกรอง HEPA</div><div class="lab" id="lab-o2" style="--c:#3FAE62">ท่อออกซิเจน</div><div class="lab" id="lab-gen" style="--c:#E0A400">เครื่องปั่นไฟสำรอง</div><div class="lab" id="lab-barrier" style="--c:#FF8A3D">ผนังกันไฟและควัน</div><div class="lab" id="lab-door0" style="--c:#3B8FE0">สาธารณะ</div><div class="lab" id="lab-door1" style="--c:#E0A400">กึ่งจำกัด</div><div class="lab" id="lab-door2" style="--c:#FF8A3D">จำกัด</div><div class="lab" id="lab-door3" style="--c:#E4412B">ปลอดเชื้อ</div><div class="lab" id="lab-chiller" style="--c:#2BA3A8">โรงทำน้ำเย็น</div><div class="lab" id="lab-wwt" style="--c:#2BA3A8">บำบัดน้ำเสีย</div><div class="lab" id="lab-laundry" style="--c:#7B5CC4">ซักฟอก</div><div class="lab" id="lab-staff" style="--c:#2BA3A8">ทีมงานซ้อมก่อนเปิด</div><div class="lab" id="lab-first" style="--c:#2BA3A8">คนไข้คนแรก</div></div>
 <div id="badge">สร้างโรงพยาบาล · EP01</div>
 <div id="bar"><div class="ph"><i id="ph0"></i></div><div class="ph"><i id="ph1"></i></div><div class="ph"><i id="ph2"></i></div><div class="ph"><i id="ph3"></i></div><div class="ph"><i id="ph4"></i></div><div class="ph"><i id="ph5"></i></div><div class="ph"><i id="ph6"></i></div></div>
 <div id="phname"></div>
 </div>
-<script src="assets/world.min.js"></script>
+<script src="assets/anchors.js"></script>
 <script>
 const tl = gsap.timeline({ paused: true });
-const view = World.create(document.querySelector("#gl")), st = { t: 0 };
+const view = { draw: t => ({ anchors: ANCHORS[Math.min(Math.round(t * 30), ANCHORS.length - 1)] }) }, st = { t: 0 };
 const LABELS = [["sign","sign",1.4,6.8,530],["clean","clean",12.2,17.3,226],["dirty","dirty",14,17.3,226],["or","or",22,25,207],["hepa","hepa",22.7,25,378],["o2","o2",23.4,25,245],["gen","gen",27,30.8,340],["barrier","barrier",32,36.8,321],["door0","door0",37.6,42.9,207],["door1","door1",38.75,42.9,188],["door2","door2",39.9,42.9,150],["door3","door3",41.05,42.9,207],["chiller","chiller",44.2,46.8,264],["wwt","wwt",44.6,46.8,245],["laundry","laundry",45,46.8,169],["staff","lobby",48,50,340],["first","entrance",56.2,58.6,245]], PH = [["คิดโครงการ",4.2],["ออกแบบ",10.2],["ก่อสร้าง",17.2],["งานระบบ",21.4],["ความปลอดภัย",31.2],["หลังบ้าน · คน",43.2],["เปิดบริการ",50.2]];
 const labs = LABELS.map(l => [document.querySelector("#lab-" + l[0]), ...l.slice(1)]);
 const bar = document.querySelector("#bar"), pn = document.querySelector("#phname"), phs = PH.map((_, i) => document.querySelector("#ph" + i));
