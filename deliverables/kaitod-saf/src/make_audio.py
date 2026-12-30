@@ -73,7 +73,7 @@ if len(sys.argv)>3:
     from scipy.signal import resample_poly
     W=np.zeros(N)
     # start of each line on the film clock, seconds into its scene
-    ST={'hook':[.12],'num':[.2],'ask':[.15,2.7],'hero':[.3],'stall':[.35,3.1],'sell':[.5,2.35],'road':[.25],'refine':[.25,3.75],'fuel':[.35,3.5],'fly':[.15,2.05],'eat':[.1,3.2,5.55],'loop':[.1,3.2],'pct':[.35,3.45],'end':[.15,2.6]}
+    ST={'hook':[.05],'num':[.15],'ask':[.25,2.7],'hero':[.3],'stall':[.25,3.1],'sell':[.5,2.35],'road':[.25],'refine':[.25,3.75],'fuel':[.2,3.5],'fly':[.3,2.05],'eat':[.1,3.2,5.45],'loop':[.3,3.75],'pct':[.35,3.65],'end':[.15,2.6]}
     prev=0
     for k,ss in ST.items():
         for i,s0 in enumerate(ss):

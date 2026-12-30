@@ -10,5 +10,7 @@
 
 ## สิทธิ์ของเสียงพากย์
 
-- `kaitod-saf-vo_9x16_75s.mp4` และ `assets/mix.wav` ใช้เสียง MakHamTTS Paradee: **ห้ามเผยแพร่** โมเดลระบุ Apache 2.0 แต่ฝึกจากเสียงที่สร้างด้วย OmniVoice ซึ่งมีรายงานว่าน้ำหนักโมเดลเป็น CC-BY-NC
+- `kaitod-saf-vo-gemini_9x16_76s.mp4` และ `assets/mix.wav` ปัจจุบัน: เสียงจาก Google AI Studio โมเดล Gemini 3.8 Flash TTS (ยังไม่ได้บันทึกว่าลูกค้าเลือกเสียงชื่ออะไร) สร้างโดยลูกค้าเมื่อ 30 ธ.ค. 2569 ตัดเป็นไฟล์รายประโยคแล้ว เก็บต้นฉบับไว้นอก repo ก่อนเผยแพร่ต้องตรวจเงื่อนไขการใช้เชิงพาณิชย์ของ Gemini API [VERIFY]
+
+- `kaitod-saf-vo_9x16_75s.mp4` ใช้เสียง MakHamTTS Paradee: **ห้ามเผยแพร่** โมเดลระบุ Apache 2.0 แต่ฝึกจากเสียงที่สร้างด้วย OmniVoice ซึ่งมีรายงานว่าน้ำหนักโมเดลเป็น CC-BY-NC
 - เสียงที่จะใช้แทน: `python src/make_voice_google.py list` แล้ว `python src/make_voice_google.py src/voice.json <โฟลเดอร์เสียง> <ชื่อเสียง>` ต้องบันทึก API key เป็น network secret ของ `texttospeech.googleapis.com` ใน header `X-Goog-Api-Key`
