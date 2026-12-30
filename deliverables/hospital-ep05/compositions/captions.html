@@ -1,0 +1,82 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
+#badge{position:absolute;left:120px;top:232px;font-size:32px;font-weight:700;color:#fff;background:#1C8C93;padding:6px 24px 9px;border-radius:30px}
+.cap{position:absolute;left:120px;top:392px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:56px;line-height:1.38;font-weight:700}
+.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:#1C8C93}.nb{white-space:nowrap}
+#check{position:absolute;left:120px;top:308px;width:840px;display:flex;gap:12px;opacity:0}
+.ck{flex:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:31px;background:#fff;font-size:30px;font-weight:700;white-space:nowrap;padding:0 14px 4px;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative}
+.dot{position:relative;width:32px;height:32px;border-radius:50%;border:4px solid #A9BCC2;flex:none;top:2px}
+.dot i{position:absolute;inset:-4px;border-radius:50%;background:#22804A;transform:scale(0)}.dot svg{position:absolute;inset:-4px;width:32px;height:32px;opacity:0}
+#next{position:absolute;left:120px;top:316px;width:840px;padding:28px 36px 36px;border-radius:30px;background:#1C8C93;color:#fff;opacity:0}
+#next small{display:block;font-size:42px;font-weight:700}#next b{display:block;font-size:68px;line-height:1.3}
+#disc{position:absolute;left:120px;top:1290px;width:840px;text-align:center;font-size:32px;font-weight:700;color:#fff;opacity:0}#disc span{display:inline-block;background:#12303A;padding:10px 28px 14px;border-radius:30px}
+.note{position:absolute;left:506px;top:236px;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:28px;font-weight:700;padding:6px 18px 10px;border-radius:30px;white-space:nowrap}#disc{top:1590px}</style>
+<div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+<div id="badge">สร้างโรงพยาบาล · EP05</div>
+<div id="check"><div class="ck" id="ck0"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>จ่ายทุกวัน</div><div class="ck" id="ck1"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>คุ้มทุน</div><div class="ck" id="ck2"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>คืนเงินลงทุน</div></div>
+<div class="cap" id="cap-a0"><span class="p"><span class="nb">โรงพยาบาล</span>เปิดวันแรก</span><span class="p">เงินไหลออกทันที</span></div>
+<div class="cap" id="cap-a1"><span class="p">แต่คนไข้</span><span class="p">อาจยังมาไม่กี่คน</span></div>
+<div class="cap" id="cap-a2"><span class="p">แล้วต้องใช้กี่ปี</span><span class="p">ถึงจะคืนเงินที่สร้างตึก</span></div>
+<div class="cap" id="cap-b0"><span class="p">ลองใช้ตัวเลขสมมติ</span><span class="p">กับ<span class="nb">โรงพยาบาล</span>ของยาย</span></div>
+<div class="cap" id="cap-b1"><span class="p">มีร้อยห้าสิบเตียง</span><span class="p">ลงทุนหนึ่งพันสองร้อยล้านบาท</span></div>
+<div class="cap" id="cap-c0"><span class="p">ทุกวัน</span><span class="p">ต้องมีหมอ</span><span class="p">พยาบาล</span><span class="p">ไฟ</span><span class="p">และแอร์</span></div>
+<div class="cap" id="cap-c1"><span class="p">จะมีคนไข้คนเดียว</span><span class="p">หรือเต็มทุกเตียง</span><span class="p">ก็ต้องจ่าย</span></div>
+<div class="cap" id="cap-c2"><span class="p">เรียกว่า</span><span class="p">ต้นทุนคงที่</span></div>
+<div class="cap" id="cap-c3"><span class="p">วันที่คนไข้น้อย</span><span class="p"><span class="nb">โรงพยาบาล</span>จึงขาดทุน</span></div>
+<div class="cap" id="cap-c4"><span class="p">ช่วงแรก</span><span class="p k">จึงต้องมีเงินสำรองไว้จ่าย</span></div>
+<div class="cap" id="cap-d0"><span class="p">พอคนในพื้นที่เริ่มไว้ใจ</span><span class="p">คนไข้ก็เพิ่มขึ้น</span></div>
+<div class="cap" id="cap-d1"><span class="p">รายได้จึงค่อยๆ</span><span class="p">ไล่ทัน<span class="nb">ค่าใช้จ่าย</span></span></div>
+<div class="cap" id="cap-d2"><span class="p">สมมติว่าทันกันพอดี</span><span class="p">ตอนมีคนไข้เจ็ดสิบห้าเตียง</span></div>
+<div class="cap" id="cap-d3"><span class="p">จุดนี้เรียกว่า</span><span class="p">จุดคุ้มทุน</span></div>
+<div class="cap" id="cap-d4"><span class="p">หลังจากจุดนี้</span><span class="p">ถึงจะเริ่มมีเงินเหลือ</span></div>
+<div class="cap" id="cap-e0"><span class="p">ถ้าเหลือปีละร้อยล้าน</span><span class="p">ต้องใช้สิบสองปี</span><span class="p">ถึงจะคืนเงินที่ลงทุน</span></div>
+<div class="cap" id="cap-e1"><span class="p">ถ้าเหลือปีละสองร้อยล้าน</span><span class="p">ก็ใช้หกปี</span></div>
+<div class="cap" id="cap-e2"><span class="p">นี่ยังไม่รวมดอกเบี้ย</span><span class="p">และช่วงแรกที่ขาดทุน</span></div>
+<div class="cap" id="cap-f0"><span class="p">ถ้าอย่างนั้น</span><span class="p">รับคนไข้ให้เต็มทุกเตียงเลยดีไหม</span></div>
+<div class="cap" id="cap-f1"><span class="p">ไม่ดี</span><span class="p">เพราะต้องเหลือเตียงไว้</span><span class="p">ให้คนที่ป่วยกะทันหัน</span></div>
+<div class="cap" id="cap-f2"><span class="p"><span class="nb">โรงพยาบาล</span>ที่อยู่ได้</span><span class="p k">จึงต้องมีคนไข้พอ</span><span class="p">และมีเตียงว่างพอ</span></div>
+<div class="cap" id="cap-f3"><span class="p">แผนเงินพร้อมแล้ว</span><span class="p">แต่แผนสร้างตึกเองไม่ได้</span></div>
+<div class="cap" id="cap-f4"><span class="p">แล้วใครบ้าง</span><span class="p">ที่ทำให้<span class="nb">โรงพยาบาล</span>นี้เกิดขึ้นจริง</span></div>
+<div class="note" id="n0"><span>ตัวเลขทั้งตอนเป็นตัวเลขสมมติ</span></div>
+<div id="next"><small>EP06 →</small><b>ใครบ้างที่ทำให้<br>โรงพยาบาลเกิดขึ้น?</b></div>
+<div id="disc"><span>ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cap-a0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},0.42);tl.to("#cap-a0",{opacity:0,duration:.12},3.95);
+tl.fromTo("#cap-a1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},4.09);tl.to("#cap-a1",{opacity:0,duration:.12},6.64);
+tl.fromTo("#cap-a2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},6.78);tl.to("#cap-a2",{opacity:0,duration:.12},10.39);
+tl.fromTo("#cap-b0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},10.63);tl.to("#cap-b0",{opacity:0,duration:.12},13.48);
+tl.fromTo("#cap-b1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},13.62);tl.to("#cap-b1",{opacity:0,duration:.12},18.08);
+tl.fromTo("#cap-c0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},18.92);tl.to("#cap-c0",{opacity:0,duration:.12},23.61);
+tl.fromTo("#cap-c1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},23.75);tl.to("#cap-c1",{opacity:0,duration:.12},27.55);
+tl.fromTo("#cap-c2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},27.69);tl.to("#cap-c2",{opacity:0,duration:.12},30.6);
+tl.fromTo("#cap-c3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},30.74);tl.to("#cap-c3",{opacity:0,duration:.12},34.16);
+tl.fromTo("#cap-c4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},34.32);tl.to("#cap-c4",{opacity:0,duration:.12},37.54);
+tl.fromTo("#cap-d0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},38.48);tl.to("#cap-d0",{opacity:0,duration:.12},42);
+tl.fromTo("#cap-d1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},42.14);tl.to("#cap-d1",{opacity:0,duration:.12},44.96);
+tl.fromTo("#cap-d2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},45.1);tl.to("#cap-d2",{opacity:0,duration:.12},49.58);
+tl.fromTo("#cap-d3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},49.72);tl.to("#cap-d3",{opacity:0,duration:.12},52.88);
+tl.fromTo("#cap-d4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},53.14);tl.to("#cap-d4",{opacity:0,duration:.12},56.42);
+tl.fromTo("#cap-e0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},57.26);tl.to("#cap-e0",{opacity:0,duration:.12},62.37);
+tl.fromTo("#cap-e1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},62.73);tl.to("#cap-e1",{opacity:0,duration:.12},66.25);
+tl.fromTo("#cap-e2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},66.71);tl.to("#cap-e2",{opacity:0,duration:.12},70.26);
+tl.fromTo("#cap-f0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},71.4);tl.to("#cap-f0",{opacity:0,duration:.12},75.41);
+tl.fromTo("#cap-f1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},75.55);tl.to("#cap-f1",{opacity:0,duration:.12},80.34);
+tl.fromTo("#cap-f2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},80.9);tl.to("#cap-f2",{opacity:0,duration:.12},86.58);
+tl.fromTo("#cap-f3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},86.74);tl.to("#cap-f3",{opacity:0,duration:.12},90.65);
+tl.fromTo("#cap-f4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},90.79);tl.to("#cap-f4",{opacity:0,duration:.12},94.55);
+tl.fromTo("#check",{y:-20,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},18.9);tl.to("#check",{opacity:0,duration:.25},86.62);
+tl.to("#ck0 i",{scale:1,duration:.3,ease:"back.out(2)"},36.96);tl.to("#ck0 svg",{opacity:1,duration:.15},37.06);tl.fromTo("#ck0",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},36.96);
+tl.to("#ck1 i",{scale:1,duration:.3,ease:"back.out(2)"},55.74);tl.to("#ck1 svg",{opacity:1,duration:.15},55.84);tl.fromTo("#ck1",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},55.74);
+tl.to("#ck2 i",{scale:1,duration:.3,ease:"back.out(2)"},69.58);tl.to("#ck2 svg",{opacity:1,duration:.15},69.68);tl.fromTo("#ck2",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},69.58);
+tl.fromTo("#n0",{y:18,opacity:0},{y:0,opacity:1,duration:.3},11.01);tl.to("#n0",{opacity:0,duration:.2},86.52);
+tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},94.67);tl.to("#disc",{opacity:1,duration:.3},94.87);
+window.__timelines["captions"] = tl;
+</script>
+</template>
