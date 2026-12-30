@@ -5,9 +5,10 @@ from episodes import EPS, CATS
 UP = 'f3,f4,f5,f6'; SYS = 'or,air,gas,power,back,fire,access'
 WIDE = '25.96,-54.28,42,0,0,7.4,64'
 # ep: (headline lines, hidden parts, camera)
-# backgrounds of EP01 and EP02 are frames of the clips themselves (engine/stills.cjs), saved in covers/bg
+# backgrounds of EP01 to EP03 are frames of the clips themselves (engine/stills.cjs), saved in covers/bg
 C = {1: (['คุณยายป่วย', 'แต่ไม่มีโรงพยาบาล'], 'plan', WIDE),
      2: (['ที่นี่ต้องมี', 'โรงพยาบาลจริงไหม?'], f'plan,f1,f2,{UP},roof,{SYS}', WIDE),
+     3: (['เตียงเดียว', 'เกือบ 11 ล้านบาท?'], 'plan', WIDE),
      9: (['คนไข้หนึ่งคน', 'ต้องเดินกี่จุด?'], f'f1,f2,{UP},roof,{SYS}', '6,-40,46,0,0,4,62'),
      30: (['ทำไมห้องผ่าตัด', 'ต้องมีลมของตัวเอง?'], f'plan,roof,{UP},power,back,fire,f2__light0,f2__light1,f2__light2,f2__band', '4,-26,17,-3.4,0,3.6,62')}
 eps = [int(a) for a in sys.argv[1:]] or list(C)

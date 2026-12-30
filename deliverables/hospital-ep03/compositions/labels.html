@@ -1,0 +1,24 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
+.lab{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-size:36px;font-weight:700;padding:8px 24px 11px;border-radius:40px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.lab::before{content:'';display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:12px;background:var(--c);vertical-align:2px}
+.lab::after{content:'';position:absolute;left:50%;bottom:-26px;width:4px;height:26px;margin-left:-2px;background:#fff}</style>
+<div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+<div data-layout-ignore><div class="lab" id="lab0" style="--c:#E0A400">เกือบ 11 ล้านบาท</div><div class="lab" id="lab1" style="--c:#2BA3A8">ห้องตรวจ</div><div class="lab" id="lab2" style="--c:#2BA3A8">ห้องผ่าตัด</div><div class="lab" id="lab3" style="--c:#2BA3A8">ตึก</div><div class="lab" id="lab4" style="--c:#FF8A3D">ที่ดิน</div><div class="lab" id="lab5" style="--c:#E0A400">เงินทั้งโครงการ</div><div class="lab" id="lab6" style="--c:#E0A400">เงินลงทุนต่อเตียง</div><div class="lab" id="lab7" style="--c:#E0A400">เงินทั้งหมด = 10 ส่วน</div><div class="lab" id="lab8" style="--c:#6DB84F">ที่ดิน ~2 ส่วน</div><div class="lab" id="lab9" style="--c:#2BA3A8">ตึก เกินครึ่ง</div><div class="lab" id="lab10" style="--c:#2BA3A8">ลมสะอาด</div><div class="lab" id="lab11" style="--c:#E0A400">ไฟสำรอง</div><div class="lab" id="lab12" style="--c:#FF8A3D">ผนังกันไฟ</div><div class="lab" id="lab13" style="--c:#FF8A3D">เครื่องมือ เกือบ 2 ส่วน</div><div class="lab" id="lab14" style="--c:#8896A0">ค่าใช้จ่ายอื่น</div><div class="lab" id="lab15" style="--c:#E0A400">ราว 6 ล้าน</div><div class="lab" id="lab16" style="--c:#E0A400">เกือบ 11 ล้าน</div><div class="lab" id="lab17" style="--c:#2BA3A8">150 เตียง (สมมติ)</div><div class="lab" id="lab18" style="--c:#E0A400">900–1,600 ล้านบาท</div><div class="lab" id="lab19" style="--c:#FF8A3D">ยังไม่มีคนไข้</div></div>
+</div>
+<script src="assets/anchors.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+const L = [{"i":0,"a":"stack","t0":3.1,"t1":4.53,"w":358},{"i":1,"a":"exam","t0":12.11,"t1":14.64,"w":218},{"i":2,"a":"surg","t0":13.01,"t1":15.04,"w":218},{"i":3,"a":"shell","t0":15.74,"t1":18.53,"w":118},{"i":4,"a":"plot","t0":17.14,"t1":18.53,"w":138},{"i":5,"a":"heap","t0":19.05,"t1":20.45,"w":318},{"i":6,"a":"per","t0":24.31,"t1":26.31,"w":338},{"i":7,"a":"ten","t0":30.48,"t1":33.06,"w":418},{"i":8,"a":"land","t0":34.68,"t1":40.64,"w":278},{"i":9,"a":"build","t0":42.24,"t1":44.38,"w":258},{"i":10,"a":"air","t0":46.99,"t1":52.14,"w":218},{"i":11,"a":"gen","t0":47.99,"t1":52.14,"w":218},{"i":12,"a":"barrier","t0":48.99,"t1":52.14,"w":218},{"i":13,"a":"tools","t0":59.56,"t1":61.36,"w":438},{"i":14,"a":"rest","t0":62.58,"t1":65.62,"w":258},{"i":15,"a":"lo","t0":71.31,"t1":78.66,"w":258},{"i":16,"a":"hi","t0":73.01,"t1":78.66,"w":298},{"i":17,"a":"tower2","t0":80.86,"t1":83.07,"w":378},{"i":18,"a":"money","t0":84.97,"t1":88.8,"w":398},{"i":19,"a":"door","t0":90.1,"t1":92.38,"w":258}], els = L.map(l => document.querySelector("#lab" + l.i)), st = { t: 0 }, clamp = x => Math.min(Math.max(x, 0), 1);
+const draw = () => { const t = st.t, A = ANCHORS[Math.min(Math.round(t * 30), ANCHORS.length - 1)];
+  L.forEach((l, i) => { const p = A[l.a], o = clamp((t - l.t0) / .25) * (1 - clamp((t - l.t1) / .2)); els[i].style.opacity = p[2] ? o : 0;
+    els[i].style.transform = "translate(" + Math.min(Math.max(p[0] - l.w / 2, 60), 1020 - l.w).toFixed(1) + "px," + Math.max(p[1] - 100 - (1 - o) * 20, 690).toFixed(1) + "px)"; }); };
+tl.fromTo(st, { t: 0 }, { t: 99.93333333333334, duration: 99.93333333333334, ease: "none", onUpdate: draw }, 0); draw();
+window.__timelines["labels"] = tl;
+</script>
+</template>
