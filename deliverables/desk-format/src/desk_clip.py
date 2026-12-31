@@ -14,7 +14,7 @@ def load(c):
     return im
 IM = {c['name']: load(c) for c in C}
 bg = cv2.resize(cv2.imread(plate).astype(np.float32) / 255, (W, H), interpolation=cv2.INTER_AREA)
-yy, xx = np.mgrid[0:H, 0:W]; bg *= (1 - .16 * (((xx / W - .5) ** 2 + (yy / H - .5) ** 2) * 2) ** 1.0)[..., None]; bg += np.random.default_rng(1).normal(0, .006, (H, W, 1)); bg = bg.clip(0, 1).astype(np.float32)
+yy, xx = np.mgrid[0:H, 0:W]; bg *= (1 - .06 * (((xx / W - .5) ** 2 + (yy / H - .5) ** 2) * 2))[..., None]; bg += np.random.default_rng(1).normal(0, .006, (H, W, 1)); bg = bg.clip(0, 1).astype(np.float32)
 head = IM['head']; bg = bg * (1 - head[..., 3:]) + head[..., :3]
 big = np.zeros((H * 2, W * 2), np.uint8); cv2.fillConvexPoly(big, np.int32(Q[[0, 1, 3, 2]] * 2 * 16), 255, cv2.LINE_AA, 4); mask = (cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA) / 255).astype(np.float32)[..., None]
 def paste(f, im, x, y, a):
