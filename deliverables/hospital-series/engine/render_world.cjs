@@ -1,12 +1,13 @@
 // Renders the 3D scene to JPEG frames plus label positions. node ../hospital-series/engine/render_world.cjs <frames dir> <worker> <workers>
 // Resumable: frames already on disk are kept. Then: ffmpeg -framerate 30 -i <dir>/%05d.jpg ... assets/world.mp4 (see README)
+const WIDE = !!process.env.WIDE, [W, H] = WIDE ? [1920, 1080] : [1080, 1920];   // WIDE=1 for 16:9
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [dir, w, n] = [process.argv[2], +process.argv[3], +process.argv[4]], FPS = 30;
 (async () => {
   fs.mkdirSync(dir, { recursive: true });
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.setContent('<canvas id="gl" width="1080" height="1920"></canvas>');
+  const p = await b.newPage({ viewport: { width: W, height: H } });
+  await p.setContent(`<script>window.WIDE=${+WIDE}</script><canvas id="gl" width="${W}" height="${H}"></canvas>`);
   await p.addScriptTag({ path: path.resolve('assets/world.min.js') });
   await p.evaluate(() => { window.c = document.querySelector('#gl'); window.v = World.create(c); });
   const TOTAL = Math.round(await p.evaluate(() => World.TOTAL) * FPS);

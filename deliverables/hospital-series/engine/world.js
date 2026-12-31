@@ -21,11 +21,12 @@ export const at = STORY.at;
 const clamp = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const WIDE = !!globalThis.WIDE, [W, H] = WIDE ? [1920, 1080] : [1080, 1920];   // set window.WIDE = 1 before loading for a 16:9 picture
 const lerp = (a, b, k) => a + (b - a) * k;
 
 // Tilt-shift + vignette + grain, done after tone mapping so it reads like a miniature photo
 const Lens = {
-  uniforms: { tDiffuse: { value: null }, focus: { value: .62 }, band: { value: .2 }, amt: { value: 1.0 }, seed: { value: 0 }, res: { value: new T.Vector2(1080, 1920) } },
+  uniforms: { tDiffuse: { value: null }, focus: { value: .62 }, band: { value: .2 }, amt: { value: 1.0 }, seed: { value: 0 }, res: { value: new T.Vector2(W, H) } },
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: `uniform sampler2D tDiffuse;uniform float focus,band,amt,seed;uniform vec2 res;varying vec2 vUv;
   float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+seed)*43758.5453);}
@@ -43,11 +44,11 @@ class AO extends Pass {
       fragmentShader: `uniform sampler2D tC,tD;uniform mat4 inv,pr;varying vec2 vUv;
       vec3 P(vec2 u){vec3 n=vec3(u,texture2D(tD,u).x)*2.-1.;float z=-pr[3][2]/(n.z+pr[2][2]);return vec3((n.xy+vec2(pr[2][0],pr[2][1]))*-z/vec2(pr[0][0],pr[1][1]),z);}
       void main(){vec4 c=texture2D(tC,vUv);float d=texture2D(tD,vUv).x;if(d>=.99999){gl_FragColor=c;return;}
-      vec3 p=P(vUv);vec2 e=vec2(1./1080.,1./1920.);
+      vec3 p=P(vUv);vec2 e=vec2(1./${W}.,1./${H}.);
       vec3 a=P(vUv+vec2(e.x,0.))-p,b=p-P(vUv-vec2(e.x,0.)),g=P(vUv+vec2(0.,e.y))-p,h=p-P(vUv-vec2(0.,e.y));
       vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(g.z)<abs(h.z)?g:h));
       float R=.9,o=0.;float r0=clamp(R*pr[1][1]/-p.z*.5,.004,.12);float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;
-      for(int i=0;i<14;i++){float f=(float(i)+.5)/14.;float t=j+float(i)*2.39996;vec2 u=vUv+vec2(cos(t)*1.7778,sin(t))*r0*sqrt(f);
+      for(int i=0;i<14;i++){float f=(float(i)+.5)/14.;float t=j+float(i)*2.39996;vec2 u=vUv+vec2(cos(t)*${(H / W).toFixed(4)},sin(t))*r0*sqrt(f);
       vec3 v=P(u)-p;float l=length(v);o+=max(dot(n,v)/(l+.0001)-.12,0.)*smoothstep(R*1.6,0.,l);}
       gl_FragColor=vec4(c.rgb*pow(clamp(1.-o/14.*2.6,0.,1.),1.25),c.a);}` });
     this.q = new FullScreenQuad(this.m); }
@@ -57,14 +58,14 @@ class AO extends Pass {
 
 export function create(canvas) {
   const r = new T.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
-  r.setPixelRatio(1); r.setSize(1080, 1920, false);
+  r.setPixelRatio(1); r.setSize(W, H, false);
   r.shadowMap.enabled = true; r.shadowMap.type = T.VSMShadowMap; r.shadowMap.autoUpdate = false; let shadowKey = '';
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .92;
   const scene = new T.Scene();
   const SKY = new T.Color('#A9DDF0').multiplyScalar(1.9), NIGHT_SKY = new T.Color('#1B2E46');
   scene.background = SKY.clone();
   const cam = new T.PerspectiveCamera(32, 1080 / 1920, 1, 400);
-  cam.setViewOffset(1080, 1920, 0, -230, 1080, 1920);              // model sits low, sky above holds the text
+  if (WIDE) cam.setViewOffset(1080, 1920, -562, 330, 2204, 1240); else cam.setViewOffset(1080, 1920, 0, -230, 1080, 1920);              // model sits low, sky above holds the text
 
   const hemi = new T.HemisphereLight('#EAF6FF', '#A8957A', 1.35); scene.add(hemi);
   const sun = new T.DirectionalLight('#FFE9C8', 2.6); sun.position.set(-26, 40, 22); scene.add(sun); scene.add(sun.target);
@@ -146,9 +147,9 @@ export function create(canvas) {
   const flames = [...Array(7)].map((_, i) => { const m = new T.Mesh(new T.ConeGeometry(.2 - (i % 2) * .06, .8, 14), flameM[i % 2]); m.geometry.translate(0, .4, 0); m.position.set(-1.9 + (i % 4) * .36, 4.05, .2 + Math.floor(i / 4) * .55 + (i % 2) * .15); scene.add(m); return m; });
 
   // post
-  const comp = new EffectComposer(r, new T.WebGLRenderTarget(1080, 1920, { type: T.HalfFloatType, samples: 4, depthTexture: new T.DepthTexture(1080, 1920, T.UnsignedIntType) })); comp.setPixelRatio(1); comp.setSize(1080, 1920);
+  const comp = new EffectComposer(r, new T.WebGLRenderTarget(W, H, { type: T.HalfFloatType, samples: 4, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType) })); comp.setPixelRatio(1); comp.setSize(W, H);
   comp.addPass(new RenderPass(scene, cam)); comp.addPass(new AO(cam));
-  const bloom = new UnrealBloomPass(new T.Vector2(540, 960), .22, .4, 1.6); comp.addPass(bloom); bloom.setSize(540, 960);
+  const bloom = new UnrealBloomPass(new T.Vector2(W / 2, H / 2), .22, .4, 1.6); comp.addPass(bloom); bloom.setSize(W / 2, H / 2);
   comp.addPass(new OutputPass());
   const lens = new ShaderPass(Lens); comp.addPass(lens);
 
@@ -226,7 +227,7 @@ export function create(canvas) {
     const out = {};
     for (const [id, p] of Object.entries(ANCHORS)) {
       tmp.set(p[0], p[1], p[2]).project(cam);
-      out[id] = [(tmp.x * .5 + .5) * 1080, (-tmp.y * .5 + .5) * 1920 - 230 * 0, tmp.z < 1];
+      out[id] = [(tmp.x * .5 + .5) * W, (-tmp.y * .5 + .5) * H, tmp.z < 1];
     }
     return { night, anchors: out };
   } };
