@@ -16,7 +16,7 @@ buildEpisode({
   extraCss: `.note{position:absolute;left:506px;top:236px;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:28px;font-weight:700;padding:6px 18px 10px;border-radius:30px;white-space:nowrap}#disc{top:1590px}`,
   extraHtml: notes.map(([i, t]) => `<div class="note" id="${i}"><span>${t}</span></div>`).join('\n'),
   extraJs: notes.map(([i, , a, b]) => `tl.fromTo("#${i}",{y:18,opacity:0},{y:0,opacity:1,duration:.3},${T(a)});tl.to("#${i}",{opacity:0,duration:.2},${T(b)});`).join('\n'),
-  next: { ep: 'EP15', q: 'ที่ดินราคาเท่ากัน<br>แปลงไหนควรเป็นโรงพยาบาล?', t: end.e2 + .9 }, disclosure: 'ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI',
+  next: { ep: 'EP15', q: 'ที่ดินราคาเท่ากัน<br>เลือกแปลงไหนดี?', t: end.e2 + .9 }, disclosure: 'ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI',
   cues: { quiet: [], fx: [...many(5, i => ['low', at.a0 + 1.4 + i * 1.6]), ['whoosh', at.a2 + 2.2], ['steps', at.b0, 1.4], ['pop', at.b0 + 1.7], ['stamp', at.b1 + 1.4], ['steps', at.b1 + 2.7, 2.4], ['low', at.b2 + .9], ['chime', at.b2 + 2.2], ['pop', at.c0 + 1.2], ['pop', at.c0 + 2.8], ['air', at.c1 + .6, 1.2], ['whoosh', at.c2 + 1.6], ['air', at.c2 + 2.6, 1.6], ['low', at.c3 + 1.2], ['thud', at.c4 + .3, .5], ['air', at.c4 + 1.0, 2.2], ['whoosh', at.c5 + .3], ['air', at.c5 + 1.3, 1.4], ['chime', at.c6 + .5],
     ['air', at.d0 + .5, 2.6], ['pop', at.d0 + 3.0], ...many(12, i => ['tick', at.d1 + 1.6 + i * .17]), ['stamp', at.d2 + .8], ['low', at.d2 + 2.6], ['whoosh', at.d3 + 1.3], ...many(4, i => ['pop', at.e0 + [1.84, 3.3, 4.77, 6.31][i]]), ['down', at.e1 + .5], ['thud', at.e1 + 2.0, .6], ['low', at.e2 + .2]] },
 });
