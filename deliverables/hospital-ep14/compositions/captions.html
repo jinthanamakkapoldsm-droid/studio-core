@@ -1,0 +1,77 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
+#badge{position:absolute;left:120px;top:232px;font-size:32px;font-weight:700;color:#fff;background:#1C8C93;padding:6px 24px 9px;border-radius:30px}
+.cap{position:absolute;left:120px;top:392px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:56px;line-height:1.38;font-weight:700}
+.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:#1C8C93}.nb{white-space:nowrap}
+#check{position:absolute;left:120px;top:308px;width:840px;display:flex;gap:12px;opacity:0}
+.ck{flex:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:31px;background:#fff;font-size:30px;font-weight:700;white-space:nowrap;padding:0 14px 4px;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative}
+.dot{position:relative;width:32px;height:32px;border-radius:50%;border:4px solid #A9BCC2;flex:none;top:2px}
+.dot i{position:absolute;inset:-4px;border-radius:50%;background:#22804A;transform:scale(0)}.dot svg{position:absolute;inset:-4px;width:32px;height:32px;opacity:0}
+#next{position:absolute;left:120px;top:316px;width:840px;padding:28px 36px 36px;border-radius:30px;background:#1C8C93;color:#fff;opacity:0}
+#next small{display:block;font-size:42px;font-weight:700}#next b{display:block;font-size:68px;line-height:1.3}
+#disc{position:absolute;left:120px;top:1290px;width:840px;text-align:center;font-size:32px;font-weight:700;color:#fff;opacity:0}#disc span{display:inline-block;background:#12303A;padding:10px 28px 14px;border-radius:30px}
+.note{position:absolute;left:506px;top:236px;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:28px;font-weight:700;padding:6px 18px 10px;border-radius:30px;white-space:nowrap}#disc{top:1590px}</style>
+<div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+<div id="badge">สร้างโรงพยาบาล · EP14</div>
+<div id="check"><div class="ck" id="ck0"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>รู้ให้เร็ว</div><div class="ck" id="ck1"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ทางแยก</div><div class="ck" id="ck2"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ความดันลบ</div><div class="ck" id="ck3"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ลมปลอดภัย</div></div>
+<div class="cap" id="cap-a0"><span class="p">ในห้องรอตรวจ</span><span class="p">มีคนหนึ่งไอไม่หยุด</span></div>
+<div class="cap" id="cap-a1"><span class="p">ข้างๆ</span><span class="p">มียาย</span><span class="p">และเด็กอีกหลายคน</span></div>
+<div class="cap" id="cap-a2"><span class="p">ถ้าเขาเป็นโรคที่แพร่ทางอากาศ</span><span class="p">เช่น</span><span class="p">วัณโรค</span><span class="p">คนอื่นก็เสี่ยงไปด้วย</span></div>
+<div class="cap" id="cap-b0"><span class="p k">จึงต้องรู้ให้เร็ว</span><span class="p">ตั้งแต่ตรงทางเข้า</span></div>
+<div class="cap" id="cap-b1"><span class="p">พยาบาลถามอาการ</span><span class="p">ให้ใส่หน้ากาก</span><span class="p">แล้วพาไปอีกทาง</span></div>
+<div class="cap" id="cap-b2"><span class="p">ทางนี้</span><span class="p">ไม่ผ่านห้องรอรวม</span></div>
+<div class="cap" id="cap-c0"><span class="p">ปลายทางคือ</span><span class="p">ห้องแยกโรค</span><span class="p">หน้าตาเหมือนห้องทั่วไป</span></div>
+<div class="cap" id="cap-c1"><span class="p">แต่ลมในห้อง</span><span class="p">ไม่เหมือนกัน</span></div>
+<div class="cap" id="cap-c2"><span class="p">ถ้าเป็นห้องธรรมดา</span><span class="p">พอเปิดประตู</span><span class="p">ลมในห้องไหลออกมาได้</span></div>
+<div class="cap" id="cap-c3"><span class="p">ถ้าในลมมีเชื้อ</span><span class="p">เชื้อก็ออกมาด้วย</span></div>
+<div class="cap" id="cap-c4"><span class="p">ห้องนี้จึงดูดลมออก</span><span class="p">มากกว่าเติมลมเข้า</span></div>
+<div class="cap" id="cap-c5"><span class="p">พอเปิดประตู</span><span class="p">ลมข้างนอกจึงไหลเข้าไปแทน</span></div>
+<div class="cap" id="cap-c6"><span class="p">เรียกว่า</span><span class="p">ห้องความดันลบ</span></div>
+<div class="cap" id="cap-d0"><span class="p">ลมที่ดูดออก</span><span class="p">ต้องปล่อยในจุดที่ปลอดภัย</span><span class="p">หรือผ่านตัวกรองก่อน</span></div>
+<div class="cap" id="cap-d1"><span class="p">ห้องที่สร้างใหม่</span><span class="p">ลมต้องเปลี่ยน</span><span class="p">อย่างน้อยชั่วโมงละสิบสองรอบ</span></div>
+<div class="cap" id="cap-d2"><span class="p">ประตูจึงต้องปิดไว้</span><span class="p">เพราะถ้าเปิดค้าง</span><span class="p">ลมก็คุมไม่อยู่</span></div>
+<div class="cap" id="cap-d3"><span class="p">ระบบนี้เติมทีหลังยาก</span><span class="p k">จึงต้องคิดตั้งแต่ในแบบ</span></div>
+<div class="cap" id="cap-e0"><span class="p">ตอนนี้เรามีครบแล้ว</span><span class="p">ทั้งทางคนนัด</span><span class="p">ทางฉุกเฉิน</span><span class="p">ทางคนนอนค้าง</span><span class="p">และทางแยกโรค</span></div>
+<div class="cap" id="cap-e1"><span class="p">ทุกเส้นทางนี้</span><span class="p">ต้องไปอยู่บนที่ดินจริง</span></div>
+<div class="cap" id="cap-e2"><span class="p">แล้วต้องเป็นที่ดินแบบไหน</span></div>
+<div class="note" id="n0"><span>อ้างอิงแนวทาง CDC สหรัฐฯ</span></div>
+<div id="next"><small>EP15 →</small><b>ที่ดินราคาเท่ากัน<br>แปลงไหนควรเป็นโรงพยาบาล?</b></div>
+<div id="disc"><span>ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cap-a0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},0.42);tl.to("#cap-a0",{opacity:0,duration:.12},3.81);
+tl.fromTo("#cap-a1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},3.95);tl.to("#cap-a1",{opacity:0,duration:.12},7.13);
+tl.fromTo("#cap-a2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},7.27);tl.to("#cap-a2",{opacity:0,duration:.12},13.36);
+tl.fromTo("#cap-b0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},13.9);tl.to("#cap-b0",{opacity:0,duration:.12},17.59);
+tl.fromTo("#cap-b1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},17.73);tl.to("#cap-b1",{opacity:0,duration:.12},22.64);
+tl.fromTo("#cap-b2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},22.78);tl.to("#cap-b2",{opacity:0,duration:.12},26.19);
+tl.fromTo("#cap-c0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},26.83);tl.to("#cap-c0",{opacity:0,duration:.12},31.89);
+tl.fromTo("#cap-c1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},32.03);tl.to("#cap-c1",{opacity:0,duration:.12},34.59);
+tl.fromTo("#cap-c2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},34.73);tl.to("#cap-c2",{opacity:0,duration:.12},40.28);
+tl.fromTo("#cap-c3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},40.42);tl.to("#cap-c3",{opacity:0,duration:.12},44.15);
+tl.fromTo("#cap-c4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},44.29);tl.to("#cap-c4",{opacity:0,duration:.12},48.74);
+tl.fromTo("#cap-c5",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},48.88);tl.to("#cap-c5",{opacity:0,duration:.12},53.04);
+tl.fromTo("#cap-c6",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},53.2);tl.to("#cap-c6",{opacity:0,duration:.12},56.17);
+tl.fromTo("#cap-d0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},56.71);tl.to("#cap-d0",{opacity:0,duration:.12},62.1);
+tl.fromTo("#cap-d1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},62.24);tl.to("#cap-d1",{opacity:0,duration:.12},67.16);
+tl.fromTo("#cap-d2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},67.3);tl.to("#cap-d2",{opacity:0,duration:.12},72.31);
+tl.fromTo("#cap-d3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},72.45);tl.to("#cap-d3",{opacity:0,duration:.12},77.33);
+tl.fromTo("#cap-e0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},77.77);tl.to("#cap-e0",{opacity:0,duration:.12},85.85);
+tl.fromTo("#cap-e1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},85.99);tl.to("#cap-e1",{opacity:0,duration:.12},89.66);
+tl.fromTo("#cap-e2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},89.92);tl.to("#cap-e2",{opacity:0,duration:.12},92.23);
+tl.fromTo("#check",{y:-20,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},13.88);tl.to("#check",{opacity:0,duration:.25},77.4);
+tl.to("#ck0 i",{scale:1,duration:.3,ease:"back.out(2)"},21.74);tl.to("#ck0 svg",{opacity:1,duration:.15},21.84);tl.fromTo("#ck0",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},21.74);
+tl.to("#ck1 i",{scale:1,duration:.3,ease:"back.out(2)"},25.51);tl.to("#ck1 svg",{opacity:1,duration:.15},25.61);tl.fromTo("#ck1",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},25.51);
+tl.to("#ck2 i",{scale:1,duration:.3,ease:"back.out(2)"},55.39);tl.to("#ck2 svg",{opacity:1,duration:.15},55.49);tl.fromTo("#ck2",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},55.39);
+tl.to("#ck3 i",{scale:1,duration:.3,ease:"back.out(2)"},66.56);tl.to("#ck3 svg",{opacity:1,duration:.15},66.66);tl.fromTo("#ck3",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},66.56);
+tl.fromTo("#n0",{y:18,opacity:0},{y:0,opacity:1,duration:.3},56.89);tl.to("#n0",{opacity:0,duration:.2},67.28);
+tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},92.35);tl.to("#disc",{opacity:1,duration:.3},92.55);
+window.__timelines["captions"] = tl;
+</script>
+</template>

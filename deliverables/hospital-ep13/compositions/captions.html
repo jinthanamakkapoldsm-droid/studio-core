@@ -1,0 +1,79 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
+#badge{position:absolute;left:120px;top:232px;font-size:32px;font-weight:700;color:#fff;background:#1C8C93;padding:6px 24px 9px;border-radius:30px}
+.cap{position:absolute;left:120px;top:392px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:56px;line-height:1.38;font-weight:700}
+.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:#1C8C93}.nb{white-space:nowrap}
+#check{position:absolute;left:120px;top:308px;width:840px;display:flex;gap:12px;opacity:0}
+.ck{flex:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:31px;background:#fff;font-size:30px;font-weight:700;white-space:nowrap;padding:0 14px 4px;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative}
+.dot{position:relative;width:32px;height:32px;border-radius:50%;border:4px solid #A9BCC2;flex:none;top:2px}
+.dot i{position:absolute;inset:-4px;border-radius:50%;background:#22804A;transform:scale(0)}.dot svg{position:absolute;inset:-4px;width:32px;height:32px;opacity:0}
+#next{position:absolute;left:120px;top:316px;width:840px;padding:28px 36px 36px;border-radius:30px;background:#1C8C93;color:#fff;opacity:0}
+#next small{display:block;font-size:42px;font-weight:700}#next b{display:block;font-size:68px;line-height:1.3}
+#disc{position:absolute;left:120px;top:1290px;width:840px;text-align:center;font-size:32px;font-weight:700;color:#fff;opacity:0}#disc span{display:inline-block;background:#12303A;padding:10px 28px 14px;border-radius:30px}
+.note{position:absolute;left:506px;top:236px;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:28px;font-weight:700;padding:6px 18px 10px;border-radius:30px;white-space:nowrap}#disc{top:1590px}</style>
+<div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+<div id="badge">สร้างโรงพยาบาล · EP13</div>
+<div id="check"><div class="ck" id="ck0"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>โทรถาม</div><div class="ck" id="ck1"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>อาการคงที่</div><div class="ck" id="ck2"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ข้อมูล</div><div class="ck" id="ck3"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>คนดูแล</div></div>
+<div class="cap" id="cap-a0"><span class="p">ถ้า<span class="nb">โรงพยาบาล</span>นี้รักษาไม่ได้</span><span class="p">ไม่ได้แปลว่าหมดทาง</span></div>
+<div class="cap" id="cap-a1"><span class="p">เพราะไม่มี<span class="nb">โรงพยาบาล</span>ไหน</span><span class="p">ทำได้ทุกอย่าง</span></div>
+<div class="cap" id="cap-a2"><span class="p">สมมติคนไข้คนหนึ่ง</span><span class="p">ต้องผ่าตัดหัวใจ</span></div>
+<div class="cap" id="cap-a3"><span class="p">แต่ที่นี่ไม่มีหมอผ่าตัดหัวใจ</span><span class="p">หมอจึงตัดสินใจส่งต่อ</span></div>
+<div class="cap" id="cap-b0"><span class="p">แต่ยังออกรถไม่ได้</span><span class="p">ต้องโทรถามปลายทางก่อน</span></div>
+<div class="cap" id="cap-b1"><span class="p">มีหมอไหม</span><span class="p">มีเตียงไหม</span><span class="p">มีเครื่องมือไหม</span></div>
+<div class="cap" id="cap-b2"><span class="p">เพราะถ้าไปถึงแล้วเตียงเต็ม</span><span class="p">คนไข้จะเสียเวลาไปเปล่าๆ</span></div>
+<div class="cap" id="cap-b3"><span class="p">ระหว่างรอคำตอบ</span><span class="p">ทีมต้องดูแลให้อาการคงที่ที่สุด</span></div>
+<div class="cap" id="cap-c0"><span class="p">พอปลายทางตอบรับ</span><span class="p">ข้อมูลต้องไปพร้อมคนไข้</span></div>
+<div class="cap" id="cap-c1"><span class="p">เป็นอะไร</span><span class="p">ให้ยาอะไรไปแล้ว</span><span class="p">ผลตรวจเป็นยังไง</span></div>
+<div class="cap" id="cap-c2"><span class="p">ถ้าข้อมูลไม่ครบ</span><span class="p">ปลายทางอาจต้องเริ่มใหม่</span></div>
+<div class="cap" id="cap-c3"><span class="p">บนรถ</span><span class="p">ก็ต้องมีคนดูแล</span><span class="p">และเครื่องมือที่เหมาะกับอาการ</span></div>
+<div class="cap" id="cap-c4"><span class="p">เพราะอาการอาจเปลี่ยน</span><span class="p">ระหว่างทาง</span></div>
+<div class="cap" id="cap-d0"><span class="p">กลับกัน</span><span class="p">บางวันเราก็เป็นปลายทาง</span></div>
+<div class="cap" id="cap-d1"><span class="p">คนไข้จากที่อื่น</span><span class="p">ถูกส่งมาหาเรา</span></div>
+<div class="cap" id="cap-d2"><span class="p">เราจึงต้องมีคนรับสาย</span><span class="p">ตลอดยี่สิบสี่ชั่วโมง</span></div>
+<div class="cap" id="cap-d3"><span class="p">มีที่จอดรถพยาบาล</span><span class="p">และรู้ว่าเตียงไหนว่าง</span></div>
+<div class="cap" id="cap-e0"><span class="p">พออาการดีขึ้น</span><span class="p">คนไข้อาจถูกส่งกลับ</span><span class="p">ไปรักษาต่อ<span class="nb">ใกล้บ้าน</span></span></div>
+<div class="cap" id="cap-e1"><span class="p"><span class="nb">โรงพยาบาล</span>หลายแห่ง</span><span class="p k">จึงทำงานเหมือนทีมเดียวกัน</span></div>
+<div class="cap" id="cap-f0"><span class="p">แต่ก่อนรถออก</span><span class="p">มีเรื่องหนึ่งที่ต้องบอกปลายทาง</span></div>
+<div class="cap" id="cap-f1"><span class="p">ถ้าคนไข้คนนี้</span><span class="p">มีเชื้อที่แพร่ได้ล่ะ</span></div>
+<div class="note" id="n0"><span>เหตุการณ์สมมติ</span></div>
+<div id="next"><small>EP14 →</small><b>ถ้าคนไข้มีเชื้อที่แพร่ได้<br>จะเดินทางไหน?</b></div>
+<div id="disc"><span>ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cap-a0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},0.42);tl.to("#cap-a0",{opacity:0,duration:.12},4.4);
+tl.fromTo("#cap-a1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},4.54);tl.to("#cap-a1",{opacity:0,duration:.12},7.51);
+tl.fromTo("#cap-a2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},7.65);tl.to("#cap-a2",{opacity:0,duration:.12},10.8);
+tl.fromTo("#cap-a3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},10.94);tl.to("#cap-a3",{opacity:0,duration:.12},15.61);
+tl.fromTo("#cap-b0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},16.15);tl.to("#cap-b0",{opacity:0,duration:.12},19.73);
+tl.fromTo("#cap-b1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},19.87);tl.to("#cap-b1",{opacity:0,duration:.12},23.99);
+tl.fromTo("#cap-b2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},24.13);tl.to("#cap-b2",{opacity:0,duration:.12},28.46);
+tl.fromTo("#cap-b3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},28.6);tl.to("#cap-b3",{opacity:0,duration:.12},32.92);
+tl.fromTo("#cap-c0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},33.46);tl.to("#cap-c0",{opacity:0,duration:.12},37.68);
+tl.fromTo("#cap-c1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},37.94);tl.to("#cap-c1",{opacity:0,duration:.12},42.16);
+tl.fromTo("#cap-c2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},42.3);tl.to("#cap-c2",{opacity:0,duration:.12},45.78);
+tl.fromTo("#cap-c3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},45.92);tl.to("#cap-c3",{opacity:0,duration:.12},50.04);
+tl.fromTo("#cap-c4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},50.18);tl.to("#cap-c4",{opacity:0,duration:.12},53.31);
+tl.fromTo("#cap-d0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},53.85);tl.to("#cap-d0",{opacity:0,duration:.12},56.95);
+tl.fromTo("#cap-d1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},57.09);tl.to("#cap-d1",{opacity:0,duration:.12},60.09);
+tl.fromTo("#cap-d2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},60.23);tl.to("#cap-d2",{opacity:0,duration:.12},63.79);
+tl.fromTo("#cap-d3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},63.93);tl.to("#cap-d3",{opacity:0,duration:.12},67.88);
+tl.fromTo("#cap-e0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},68.52);tl.to("#cap-e0",{opacity:0,duration:.12},74.64);
+tl.fromTo("#cap-e1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},74.8);tl.to("#cap-e1",{opacity:0,duration:.12},78.96);
+tl.fromTo("#cap-f0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},79.8);tl.to("#cap-f0",{opacity:0,duration:.12},83.72);
+tl.fromTo("#cap-f1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},83.86);tl.to("#cap-f1",{opacity:0,duration:.12},87.82);
+tl.fromTo("#check",{y:-20,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},16.13);tl.to("#check",{opacity:0,duration:.25},79.43);
+tl.to("#ck0 i",{scale:1,duration:.3,ease:"back.out(2)"},23.49);tl.to("#ck0 svg",{opacity:1,duration:.15},23.59);tl.fromTo("#ck0",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},23.49);
+tl.to("#ck1 i",{scale:1,duration:.3,ease:"back.out(2)"},31.94);tl.to("#ck1 svg",{opacity:1,duration:.15},32.04);tl.fromTo("#ck1",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},31.94);
+tl.to("#ck2 i",{scale:1,duration:.3,ease:"back.out(2)"},41.46);tl.to("#ck2 svg",{opacity:1,duration:.15},41.56);tl.fromTo("#ck2",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},41.46);
+tl.to("#ck3 i",{scale:1,duration:.3,ease:"back.out(2)"},49.24);tl.to("#ck3 svg",{opacity:1,duration:.15},49.34);tl.fromTo("#ck3",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},49.24);
+tl.fromTo("#n0",{y:18,opacity:0},{y:0,opacity:1,duration:.3},7.83);tl.to("#n0",{opacity:0,duration:.2},79.33);
+tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},87.94);tl.to("#disc",{opacity:1,duration:.3},88.14);
+window.__timelines["captions"] = tl;
+</script>
+</template>

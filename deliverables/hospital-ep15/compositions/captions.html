@@ -1,0 +1,78 @@
+<template>
+<style>
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:400;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;}
+@font-face{font-family:'Kanit';font-weight:700;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Kanit';color:#12303A}
+#badge{position:absolute;left:120px;top:232px;font-size:32px;font-weight:700;color:#fff;background:#1C8C93;padding:6px 24px 9px;border-radius:30px}
+.cap{position:absolute;left:120px;top:392px;width:840px;padding:22px 34px 30px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;font-size:56px;line-height:1.38;font-weight:700}
+.p{display:inline-block;margin-right:14px;text-wrap:balance}.k{color:#1C8C93}.nb{white-space:nowrap}
+#check{position:absolute;left:120px;top:308px;width:840px;display:flex;gap:12px;opacity:0}
+.ck{flex:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:31px;background:#fff;font-size:30px;font-weight:700;white-space:nowrap;padding:0 14px 4px;box-shadow:0 4px 12px rgba(0,0,0,.1);position:relative}
+.dot{position:relative;width:32px;height:32px;border-radius:50%;border:4px solid #A9BCC2;flex:none;top:2px}
+.dot i{position:absolute;inset:-4px;border-radius:50%;background:#22804A;transform:scale(0)}.dot svg{position:absolute;inset:-4px;width:32px;height:32px;opacity:0}
+#next{position:absolute;left:120px;top:316px;width:840px;padding:28px 36px 36px;border-radius:30px;background:#1C8C93;color:#fff;opacity:0}
+#next small{display:block;font-size:42px;font-weight:700}#next b{display:block;font-size:68px;line-height:1.3}
+#disc{position:absolute;left:120px;top:1290px;width:840px;text-align:center;font-size:32px;font-weight:700;color:#fff;opacity:0}#disc span{display:inline-block;background:#12303A;padding:10px 28px 14px;border-radius:30px}
+.note{position:absolute;left:506px;top:236px;opacity:0}.note span{display:inline-block;background:rgba(255,255,255,.94);font-size:28px;font-weight:700;padding:6px 18px 10px;border-radius:30px;white-space:nowrap}#disc{top:1590px}</style>
+<div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+<div id="badge">สร้างโรงพยาบาล · EP15</div>
+<div id="check"><div class="ck" id="ck0"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>น้ำ</div><div class="ck" id="ck1"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ถนน</div><div class="ck" id="ck2"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ไฟ-ประปา</div><div class="ck" id="ck3"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>เสียง</div><div class="ck" id="ck4"><span class="dot"><i></i><svg viewBox="0 0 32 32"><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ที่พอ</div></div>
+<div class="cap" id="cap-a0"><span class="p">ที่ดินสองแปลงนี้</span><span class="p">ราคาเท่ากัน</span><span class="p">แปลงไหนควรเป็น<span class="nb">โรงพยาบาล</span></span></div>
+<div class="cap" id="cap-a1"><span class="p">แปลงแรกสวย</span><span class="p">ติดแม่น้ำ</span><span class="p">แต่เคยน้ำท่วม</span></div>
+<div class="cap" id="cap-b0"><span class="p">บ้านน้ำท่วม</span><span class="p">คนส่วนใหญ่ยังเดินออกมาได้</span></div>
+<div class="cap" id="cap-b1"><span class="p">แต่<span class="nb">โรงพยาบาล</span></span><span class="p">ต้องย้ายคนที่ลุกเองไม่ได้</span></div>
+<div class="cap" id="cap-b2"><span class="p">ปีสองห้าห้าสี่</span><span class="p">น้ำท่วมใหญ่</span><span class="p">มี<span class="nb">โรงพยาบาล</span>ที่ต้องใช้เรือ</span><span class="p">ย้ายคนไข้หนักออก</span></div>
+<div class="cap" id="cap-b3"><span class="p">ข้อแรกจึงต้องรู้ว่า</span><span class="p">น้ำเคยท่วมสูงแค่ไหน</span></div>
+<div class="cap" id="cap-c0"><span class="p">ข้อสอง</span><span class="p">ถนน</span><span class="p">รถพยาบาลต้องเข้าได้เร็ว</span></div>
+<div class="cap" id="cap-c1"><span class="p">ถ้ามีทางเข้าทางเดียว</span><span class="p">แล้วทางนั้นปิด</span><span class="p">ก็เข้าไม่ได้เลย</span></div>
+<div class="cap" id="cap-c2"><span class="p">ข้อสาม</span><span class="p">ไฟฟ้าและน้ำ</span><span class="p">ต้องมาถึง</span><span class="p">และพอใช้</span></div>
+<div class="cap" id="cap-c3"><span class="p">เพราะ<span class="nb">โรงพยาบาล</span>หยุดไม่ได้</span><span class="p">แม้แต่คืนเดียว</span></div>
+<div class="cap" id="cap-c4"><span class="p">ข้อสี่</span><span class="p">เสียง</span><span class="p">เพราะคนป่วยต้องได้นอน</span></div>
+<div class="cap" id="cap-c5"><span class="p">ที่ดินติดโรงงาน</span><span class="p">หรือทางรถไฟ</span><span class="p k">จึงต้องคิดหนัก</span></div>
+<div class="cap" id="cap-c6"><span class="p">ข้อห้า</span><span class="p">ที่ดินต้องใหญ่พอ</span><span class="p">สำหรับวันนี้</span><span class="p">และวันข้างหน้า</span></div>
+<div class="cap" id="cap-c7"><span class="p">และกฎหมาย</span><span class="p">ต้องให้สร้างตรงนั้นได้</span></div>
+<div class="cap" id="cap-d0"><span class="p">แปลงที่สอง</span><span class="p">ไม่มีวิวแม่น้ำ</span><span class="p">แต่อยู่สูงกว่า</span><span class="p">และมีถนนเข้าสองทาง</span></div>
+<div class="cap" id="cap-d1"><span class="p">ทีมจึงเลือกแปลงนี้</span></div>
+<div class="cap" id="cap-d2"><span class="p">แปลงแรกก็ยังพอสร้างได้</span><span class="p">แต่ต้องลงทุนกันน้ำเพิ่ม</span></div>
+<div class="cap" id="cap-d3"><span class="p">และยายไม่ควรต้องนั่งเรือไปหาหมอ</span></div>
+<div class="cap" id="cap-e0"><span class="p">ได้ที่ดินแล้ว</span><span class="p">ทีมยังไม่วาดห้อง</span></div>
+<div class="cap" id="cap-e1"><span class="p">แต่จะวาดเส้นทางก่อน</span><span class="p">แล้วเส้นแรกคืออะไร</span></div>
+<div class="note" id="n0"><span>ที่ดินทั้งสองแปลงเป็นเรื่องสมมติ</span></div>
+<div id="next"><small>EP16 →</small><b>ก่อนวาดห้อง<br>ต้องวาดเส้นอะไรก่อน?</b></div>
+<div id="disc"><span>ตัวละครและโรงพยาบาลสมมติ · ภาพและเสียงสร้างด้วย AI</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cap-a0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},0.42);tl.to("#cap-a0",{opacity:0,duration:.12},4.98);
+tl.fromTo("#cap-a1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},5.12);tl.to("#cap-a1",{opacity:0,duration:.12},9.83);
+tl.fromTo("#cap-b0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},10.27);tl.to("#cap-b0",{opacity:0,duration:.12},14.07);
+tl.fromTo("#cap-b1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},14.21);tl.to("#cap-b1",{opacity:0,duration:.12},18.03);
+tl.fromTo("#cap-b2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},18.19);tl.to("#cap-b2",{opacity:0,duration:.12},24.95);
+tl.fromTo("#cap-b3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},25.11);tl.to("#cap-b3",{opacity:0,duration:.12},29.78);
+tl.fromTo("#cap-c0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},30.42);tl.to("#cap-c0",{opacity:0,duration:.12},34.99);
+tl.fromTo("#cap-c1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},35.13);tl.to("#cap-c1",{opacity:0,duration:.12},39.75);
+tl.fromTo("#cap-c2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},39.89);tl.to("#cap-c2",{opacity:0,duration:.12},44.67);
+tl.fromTo("#cap-c3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},44.81);tl.to("#cap-c3",{opacity:0,duration:.12},48.59);
+tl.fromTo("#cap-c4",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},48.73);tl.to("#cap-c4",{opacity:0,duration:.12},53.24);
+tl.fromTo("#cap-c5",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},53.38);tl.to("#cap-c5",{opacity:0,duration:.12},57.54);
+tl.fromTo("#cap-c6",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},57.68);tl.to("#cap-c6",{opacity:0,duration:.12},63.4);
+tl.fromTo("#cap-c7",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},63.54);tl.to("#cap-c7",{opacity:0,duration:.12},66.73);
+tl.fromTo("#cap-d0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},67.27);tl.to("#cap-d0",{opacity:0,duration:.12},73.62);
+tl.fromTo("#cap-d1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},73.76);tl.to("#cap-d1",{opacity:0,duration:.12},76.1);
+tl.fromTo("#cap-d2",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},76.24);tl.to("#cap-d2",{opacity:0,duration:.12},81.35);
+tl.fromTo("#cap-d3",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},81.49);tl.to("#cap-d3",{opacity:0,duration:.12},84.6);
+tl.fromTo("#cap-e0",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},85.34);tl.to("#cap-e0",{opacity:0,duration:.12},89.55);
+tl.fromTo("#cap-e1",{y:26,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},89.69);tl.to("#cap-e1",{opacity:0,duration:.12},94.89);
+tl.fromTo("#check",{y:-20,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},10.25);tl.to("#check",{opacity:0,duration:.25},84.97);
+tl.to("#ck0 i",{scale:1,duration:.3,ease:"back.out(2)"},28.8);tl.to("#ck0 svg",{opacity:1,duration:.15},28.9);tl.fromTo("#ck0",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},28.8);
+tl.to("#ck1 i",{scale:1,duration:.3,ease:"back.out(2)"},38.95);tl.to("#ck1 svg",{opacity:1,duration:.15},39.05);tl.fromTo("#ck1",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},38.95);
+tl.to("#ck2 i",{scale:1,duration:.3,ease:"back.out(2)"},47.79);tl.to("#ck2 svg",{opacity:1,duration:.15},47.89);tl.fromTo("#ck2",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},47.79);
+tl.to("#ck3 i",{scale:1,duration:.3,ease:"back.out(2)"},56.84);tl.to("#ck3 svg",{opacity:1,duration:.15},56.94);tl.fromTo("#ck3",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},56.84);
+tl.to("#ck4 i",{scale:1,duration:.3,ease:"back.out(2)"},62.6);tl.to("#ck4 svg",{opacity:1,duration:.15},62.7);tl.fromTo("#ck4",{scale:1},{scale:1.06,duration:.16,yoyo:true,repeat:1,immediateRender:false},62.6);
+tl.fromTo("#n0",{y:18,opacity:0},{y:0,opacity:1,duration:.3},0.4);tl.to("#n0",{opacity:0,duration:.2},10.15);
+tl.fromTo("#next",{y:40,opacity:0},{y:0,opacity:1,duration:.35,ease:"power3.out"},95.01);tl.to("#disc",{opacity:1,duration:.3},95.21);
+window.__timelines["captions"] = tl;
+</script>
+</template>
