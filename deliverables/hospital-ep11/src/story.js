@@ -22,6 +22,7 @@ export const SUN = [[-1, ...BEDS], [C.b, ...CHECK], [C.c, ...WARD], [cD1, ...HOM
 export const PEOPLE = [];
 const COLX = [-7.7, 0, 7.7], ROWZ = [-9, -3, 3], ZC = ['#F2B632', '#24949B', '#8A63D2'], RM = [[-7.4, -10], [-7.4, -1], [-7.4, 8], [7.4, -10], [7.4, -1], [7.4, 8]], G = RM[2], ST = [0, -1];
 export const ANCHORS = {
+  notbed: [bx + COLX[0], 3.0, bz + 3], pbox: [hx - 2.2, 2.0, hz + 7.6],
   gran: [bx, 3.0, bz + 11.4], empty: [bx, 2.4, bz - 3], z0: [bx + COLX[0], 3.6, bz - 11.4], z1: [bx, 3.6, bz - 11.4], z2: [bx + COLX[2], 3.6, bz - 11.4], ward: [bx, 2.6, bz + 5.4], knee: [bx, 2.8, bz - 3], c0: [bx + COLX[0], 2.6, bz - 3], c2: [bx + COLX[2], 2.6, bz - 3],
   band: [kx, 7.2, kz - 4.4], pill: [kx - 6.4, 4.4, kz - 1.6], door: [kx + 6.4, 5.6, kz - 5], real: [kx, 7.2, kz - 4.4], allergy: [kx - 4, 4.8, kz - 1.6], using: [kx + 4, 4.8, kz - 1.6],
   btn: [wx + G[0] + 2.2, 3.4, wz + G[1] - 2.6], toilet: [wx - 1.6, 3.2, wz + 6.4], days: [wx - 5.6, 3.6, wz + 12.2], station: [wx + ST[0], 3.2, wz + ST[1] - .6], walk: [wx + .8, 3.0, wz + 12], bedg: [wx + G[0], 2.6, wz + G[1]], queue: [wx + 1, 3.0, wz + 15],
