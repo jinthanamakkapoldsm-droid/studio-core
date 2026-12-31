@@ -13,7 +13,7 @@ export function buildEpisode({ ep, id, lines, timing: { at, end, chapter, TOTAL 
   const T = x => +x.toFixed(3);
 
   // ---- labels that follow the 3D scene (positions baked in assets/anchors.js)
-  const L = labels.map(([a, text, t0, t1, c], i) => ({ i, a, text, t0: T(t0), t1: T(t1), c: c || C.teal2, w: Math.round(vis(text) * 20 + 78) }));
+  const L = labels.map(([a, text, t0, t1, c, dy], i) => ({ i, a, text, dy: dy || 0, t0: T(t0), t1: T(t1), c: c || C.teal2, w: Math.round(vis(text) * 20 + 78) }));
   comp('labels', 0, TOTAL, `.lab{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-size:36px;font-weight:700;padding:8px 24px 11px;border-radius:40px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .lab::before{content:'';display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:12px;background:var(--c);vertical-align:2px}
 .lab::after{content:'';position:absolute;left:50%;bottom:-26px;width:4px;height:26px;margin-left:-2px;background:#fff}`,
@@ -21,7 +21,7 @@ export function buildEpisode({ ep, id, lines, timing: { at, end, chapter, TOTAL 
     `const L = ${JSON.stringify(L.map(({ text, c, ...l }) => l))}, els = L.map(l => document.querySelector("#lab" + l.i)), st = { t: 0 }, clamp = x => Math.min(Math.max(x, 0), 1);
 const draw = () => { const t = st.t, A = ANCHORS[Math.min(Math.round(t * 30), ANCHORS.length - 1)];
   L.forEach((l, i) => { const p = A[l.a], o = clamp((t - l.t0) / .25) * (1 - clamp((t - l.t1) / .2)); els[i].style.opacity = p[2] ? o : 0;
-    els[i].style.transform = "translate(" + Math.min(Math.max(p[0] - l.w / 2, 60), 1020 - l.w).toFixed(1) + "px," + Math.max(p[1] - 100 - (1 - o) * 20, 690).toFixed(1) + "px)"; }); };
+    els[i].style.transform = "translate(" + Math.min(Math.max(p[0] - l.w / 2, 60), 1020 - l.w).toFixed(1) + "px," + Math.max(p[1] - 100 + (l.dy || 0) - (1 - o) * 20, 690).toFixed(1) + "px)"; }); };
 tl.fromTo(st, { t: 0 }, { t: ${TOTAL}, duration: ${TOTAL}, ease: "none", onUpdate: draw }, 0); draw();`, `<script src="assets/anchors.js"></script>\n`);
 
   // ---- badge, checklist, narration captions
