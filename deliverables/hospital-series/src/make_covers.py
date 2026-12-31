@@ -16,7 +16,14 @@ C = {1: (['คุณยายป่วย', 'แต่ไม่มีโรง�
      8: (['มาก่อน', 'ทำไมต้องรอ?'], 'plan', WIDE),
     10: (['นาทีฉุกเฉิน', 'ห้องไหนต้องใกล้?'], 'plan', WIDE),
      9: (['คนไข้หนึ่งคน', 'ต้องเดินกี่จุด?'], f'f1,f2,{UP},roof,{SYS}', '6,-40,46,0,0,4,62'),
+    11: (['เตียงว่าง แต่', 'ยายนอนไม่ได้?'], 'plan', WIDE),
+    12: (['ผ่าตัดเช้า', 'เย็นกลับบ้าน'], 'plan', WIDE),
+    13: (['รักษาที่นี่ไม่ได้', 'แล้วไปไหน?'], 'plan', WIDE),
+    14: (['ห้องที่ลม', 'ห้ามไหลออก'], 'plan', WIDE),
+    15: (['สร้างโรงพยาบาล', 'ตรงไหนดี?'], 'plan', WIDE),
      30: (['ทำไมห้องผ่าตัด', 'ต้องมีลมของตัวเอง?'], f'plan,roof,{UP},power,back,fire,f2__light0,f2__light1,f2__light2,f2__band', '4,-26,17,-3.4,0,3.6,62')}
+SIZE = {13: 102, 15: 96}   # headline size where the length rule does not suit
+LOGO = os.path.abspath(f'{R}/../brand-thinktobe/v2/line-white.svg')
 eps = [int(a) for a in sys.argv[1:]] or list(C)
 os.makedirs(f'{R}/covers/bg', exist_ok=True); jobs = []
 for n in eps:
@@ -31,9 +38,10 @@ for n in eps:
 .bar{{position:absolute;left:0;top:0;width:36px;height:1920px;background:{col}}}
 .top{{position:absolute;left:110px;top:300px;display:flex;gap:20px;font-size:48px}}
 .top b{{background:{col};color:#fff;padding:10px 34px 14px;border-radius:50px}}.top i{{font-style:normal;background:#fff;color:{col};padding:10px 34px 14px;border-radius:50px}}
-.h{{position:absolute;left:110px;top:420px;width:880px;font-size:{102 if max(map(len, lines)) < 17 else 90}px;line-height:1.32;color:#fff;background:{col};border-radius:36px;padding:26px 44px 38px}}
-.s{{position:absolute;left:110px;bottom:225px;font-size:40px;color:#fff;background:rgba(18,48,58,.82);padding:10px 30px 14px;border-radius:40px}}</style>
-<div class="bar"></div><div class="top"><b>EP {n}/68</b><i>{html.escape(name)}</i></div><div class="h">{'<br>'.join(lines)}</div><div class="s">ซีรีส์ สร้างโรงพยาบาล</div>'''
+.h{{position:absolute;left:110px;top:420px;width:880px;font-size:{SIZE.get(n) or (102 if max(map(len, lines)) < 17 else 90)}px;line-height:1.32;color:#fff;background:{col};border-radius:36px;padding:26px 44px 38px}}
+.s{{position:absolute;left:110px;bottom:265px;font-size:40px;color:#fff;background:rgba(18,48,58,.82);padding:10px 30px 14px;border-radius:40px}}
+.l{{position:absolute;right:90px;bottom:265px;width:380px;height:160px;border-radius:32px;background:#0F5F67 url("file://{LOGO}") center/350px auto no-repeat}}</style>
+<div class="bar"></div><div class="top"><b>EP {n}/68</b><i>{html.escape(name)}</i></div><div class="h">{'<br>'.join(lines)}</div><div class="s">ซีรีส์ สร้างโรงพยาบาล</div><div class="l"></div>'''
     f = f'/tmp/cover{n}.html' if not os.environ.get('TMPDIR') else f"{os.environ['TMPDIR']}/cover{n}.html"
     open(f, 'w').write(page); jobs.append([f, os.path.abspath(f'{R}/covers/ep{n:02d}.png')])
 js = "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});for(const[f,o]of " + json.dumps(jobs) + "){await p.goto('file://'+f);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:o})}await b.close()})()"
