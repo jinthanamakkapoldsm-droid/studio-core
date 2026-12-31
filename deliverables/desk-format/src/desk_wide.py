@@ -66,6 +66,10 @@ SW, SH = .70, .70 * 9 / 16; mon = bpy.data.objects.new('mon', None); C.objects.l
 box('panel', (0, .012, 0), (SW + .018, .022, SH + .018), BLACK, .005, 0, mon); box('back', (0, .035, 0), (.42, .04, .24), DARK, .01, 0, mon)
 scr = box('screen', (0, .0, 0), (SW, .002, SH), screen_mat(), 0, 0, mon)
 cyl('neck', (0, .165, .17), .016, .34, METAL, .001); box('foot', (0, .14, .004), (.21, .17, .006), METAL, .004)
+# our logo, printed on the desk mat
+li = bpy.data.images.load(os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../brand-thinktobe/v2/line-dark.png')); LW = .20; LH = LW * li.size[1] / li.size[0]
+bpy.ops.mesh.primitive_plane_add(size=1, location=(-.275, -.262, .0034)); lg = bpy.context.object; lg.scale = (LW, LH, 1); lm = mat('logo', (1, 1, 1), .8); t = lm.node_tree; n = t.nodes.new('ShaderNodeTexImage'); n.image = li; n.extension = 'CLIP'
+t.links.new(n.outputs[0], t.nodes['Principled BSDF'].inputs['Base Color']); t.links.new(n.outputs[1], t.nodes['Principled BSDF'].inputs['Alpha']); lg.data.materials.append(lm)
 # keyboard and mouse, no brand
 def cap(p, w, d, h, m, par):   # a real key: wide foot, narrow top
     v = [(sx * w / 2, sy * d / 2, 0) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(sx * (w / 2 - .0014), sy * (d / 2 - .0014), h) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
@@ -81,7 +85,7 @@ for r, row in enumerate(ROWS):
 # mouse: a smooth low dome
 bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1, location=(.165, -.20, .006)); o = bpy.context.object; o.scale = (.031, .056, .030); o.rotation_euler[2] = math.radians(-8); fin(o, 'mouse', CAPW); box('mbase', (.165, -.20, .005), (.05, .09, .004), DARK, .002, -8)
 prop('potted_plant_04', (.40, .23, 0), 40, .95)
-prop('desk_lamp_arm_01', (-.47, .27, 0), 205, .72)
+prop('desk_lamp_arm_01', (-.52, .27, 0), 205, .72)
 prop('book_encyclopedia_set_01', (.10, .345, .946), 0, .8, only={f'book_encyclopedia_set_01_book{k:02d}' for k in range(1, 8)})
 prop('potted_plant_02', (-.22, .345, .946), 60, .42)
 prop('round_spectacles', (-.27, .03, .021), 150)
@@ -91,7 +95,7 @@ for n, y, z, w in (('pencil_new_a', 76, .05, 20), ('pencil_new_b', 97, .055, 160
 def area(n, p, tgt, s, e, c):
     l = bpy.data.lights.new(n, 'AREA'); l.size = s; l.energy = e; l.color = c; o = bpy.data.objects.new(n, l); C.objects.link(o); o.location = p; o.rotation_euler = (Vector(tgt) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False
 area('window', (1.9, -.9, 1.35), (0, .1, .25), 1.0, 34, (1, .965, .90)); area('strip', (0, .2, .40), (0, .47, .40), .45, 2.2, (1, .70, .40))
-l = bpy.data.lights.new('bulb', 'POINT'); l.energy = 2.4; l.color = (1, .66, .34); l.shadow_soft_size = .03; o = bpy.data.objects.new('bulb', l); C.objects.link(o); o.location = (-.42, .21, .36)
+l = bpy.data.lights.new('bulb', 'POINT'); l.energy = 2.4; l.color = (1, .66, .34); l.shadow_soft_size = .03; o = bpy.data.objects.new('bulb', l); C.objects.link(o); o.location = (-.47, .21, .36)
 wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; t = wd.node_tree; en = t.nodes.new('ShaderNodeTexEnvironment'); en.image = bpy.data.images.load(PH + '/lythwood_room.hdr'); mp = t.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value[2] = math.radians(float(os.environ.get('HR', 90))); tc = t.nodes.new('ShaderNodeTexCoord')
 t.links.new(tc.outputs['Generated'], mp.inputs[0]); t.links.new(mp.outputs[0], en.inputs[0]); t.links.new(en.outputs[0], t.nodes['Background'].inputs[0]); t.nodes['Background'].inputs[1].default_value = float(os.environ.get('HE', .5))
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); C.objects.link(cam); sc.camera = cam
